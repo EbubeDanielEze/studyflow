@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Modal,
   ScrollView,
   StyleSheet,
   Text,
@@ -11,16 +10,18 @@ import {
   type NativeScrollEvent,
   type NativeSyntheticEvent,
 } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import {
   ArrowLeft,
   BookOpen,
-  Bookmark,
+  Bookmark as BookmarkIcon,
+  Calculator,
+  Check,
   Clock3,
   FlaskConical,
   ListOrdered,
-  PlayCircle,
+  RotateCcw,
   Search,
   Sparkles,
   SquareCheckBig,
@@ -29,24 +30,47 @@ import {
 import { getLessonBlockEyebrow, isExampleLessonBlock } from '@/lib/lessonBlocks';
 import { BREAKPOINTS } from '@/lib/responsiveDesign';
 import {
+  getAdaptiveOverview,
   getAppPreferences,
   getCustomPracticeQuestions,
   getLessonById,
   getLessons,
+  getRecentCompletedSessions,
   toggleLessonBookmark,
 } from '@/lib/repository';
-import type { AppPreferences, Lesson, StructuredLessonBlock } from '@/types/database';
-import { getLessonTheme } from '@/components/lesson/design';
+import {
+  getLessonProgress,
+  markLessonComplete,
+  recordLessonRead,
+  type LessonProgressRecord,
+} from '@/lib/lessonProgress';
+import type { AdaptiveOverview, AppPreferences, Lesson, PracticeSession, StructuredLessonBlock } from '@/types/database';
+import {
+  DSBadge,
+  DSButton,
+  DSCard,
+  DSIconButton,
+  DSProgressBar,
+  DSSegmentedControl,
+  DSSheet,
+  FadeInView,
+  getDSTheme,
+  layout as dsLayout,
+  motion as dsMotion,
+  space,
+  type DSTheme,
+} from '@/components/ds';
 import { collectLessonNotes, normalizeLessonContent } from '@/components/lesson/normalize';
 import {
   LessonEmptyState,
   LessonHero,
   LessonLabSection,
-  LessonNoteCard,
   LessonSectionRenderer,
 } from '@/components/lesson/renderers';
 import { AiTutorPanel } from '@/components/lesson/AiTutorPanel';
-import { resolvePhysicsSimulation } from '@/components/lesson/simulations';
+import { AdaptivePracticeCard } from '@/components/lesson/AdaptivePracticeCard';
+import { OmniCalcSheet } from '@/components/lesson/OmniCalcSheet';
+import { resolvePhysicsSimulation } from '@/lib/physicsSims';
 import type { TutorContext } from '@/lib/aiTutor';
 
 type LessonTab = 'learn' | 'examples' | 'notes';
@@ -58,21 +82,21 @@ interface OutlineEntry {
 }
 
 /**
- * Redesigned lesson page following the StudyFlow teaching philosophy:
+ * Flagship lesson page — the future standard for all StudyFlow lessons.
  *
- *  1. Learn the idea   -> textbook-style structured blocks, foundation first
- *  2. See it work      -> worked examples + interactive physics labs
- *  3. Test yourself    -> one-tap practice / test from the same screen
+ * Composed entirely from the design system plus the learning-layer modules:
  *
- * The AI tutor travels with the learner: a docked panel on tablet/desktop
- * and a slide-up sheet on phones, so help is one tap away in every layout.
+ *   Learn -> structured textbook blocks (foundation first, no filler)
+ *   See it -> worked examples, visual learning, interactive physics labs
+ *   Test   -> adaptive practice routed from real learner data
+ *   Tools  -> on-device AI Tutor + OmniCalc formula solver
+ *   Track  -> per-lesson read progress + completion, persisted offline
  */
 export default function LessonDetailScreen() {
   const router = useRouter();
   const { lessonId } = useLocalSearchParams<{ lessonId: string }>();
   const systemScheme = useColorScheme();
   const { width } = useWindowDimensions();
-  const insets = useSafeAreaInsets();
 
   const isTabletUp = width >= BREAKPOINTS.TABLET;
   const isDesktop = width >= BREAKPOINTS.DESKTOP;
@@ -82,8 +106,12 @@ export default function LessonDetailScreen() {
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [topicQuestionCount, setTopicQuestionCount] = useState(0);
   const [topicLessons, setTopicLessons] = useState<Lesson[]>([]);
+  const [adaptiveOverview, setAdaptiveOverview] = useState<AdaptiveOverview | null>(null);
+  const [recentSessions, setRecentSessions] = useState<PracticeSession[]>([]);
+  const [progressRecord, setProgressRecord] = useState<LessonProgressRecord | null>(null);
   const [activeTab, setActiveTab] = useState<LessonTab>('learn');
   const [tutorOpen, setTutorOpen] = useState(false);
+  const [calcOpen, setCalcOpen] = useState(false);
   const [readProgress, setReadProgress] = useState(0);
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
 
@@ -91,15 +119,22 @@ export default function LessonDetailScreen() {
   const sectionOffsets = useRef<Record<string, number>>({});
   const sectionsHostY = useRef(0);
   const progressRef = useRef(0);
+  const recordedPercentRef = useRef(-1);
+  const maxScrollRef = useRef(1);
   const activeSectionRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (!lessonId) return;
 
     void (async () => {
-      const [prefs, lessonData] = await Promise.all([getAppPreferences(), getLessonById(lessonId)]);
+      const [prefs, lessonData, progress] = await Promise.all([
+        getAppPreferences(),
+        getLessonById(lessonId),
+        getLessonProgress(lessonId),
+      ]);
       setPreferences(prefs);
       setLesson(lessonData);
+      setProgressRecord(progress);
       setIsBookmarked(Boolean(lessonData && (prefs.bookmarked_lesson_ids ?? []).includes(lessonData.id)));
 
       if (!lessonData) {
@@ -108,9 +143,11 @@ export default function LessonDetailScreen() {
         return;
       }
 
-      const [allSubjectLessons, topicQuestions] = await Promise.all([
+      const [allSubjectLessons, topicQuestions, overview, sessions] = await Promise.all([
         getLessons(lessonData.subject),
         getCustomPracticeQuestions([lessonData.subject], [lessonData.topic], 'ALL', 50),
+        getAdaptiveOverview(),
+        getRecentCompletedSessions(12),
       ]);
 
       setTopicLessons(
@@ -119,6 +156,8 @@ export default function LessonDetailScreen() {
           .sort((a, b) => a.title.localeCompare(b.title)),
       );
       setTopicQuestionCount(topicQuestions.length);
+      setAdaptiveOverview(overview);
+      setRecentSessions(sessions);
     })();
   }, [lessonId]);
 
@@ -129,7 +168,7 @@ export default function LessonDetailScreen() {
         : 'light'
       : preferences?.theme_preference ?? 'dark';
   const isDark = resolvedTheme === 'dark';
-  const theme = getLessonTheme(lesson, isDark);
+  const theme: DSTheme = getDSTheme(lesson?.subject ?? 'mathematics', isDark);
 
   const structuredContent = useMemo(() => (lesson ? normalizeLessonContent(lesson) : null), [lesson]);
   const noteLines = useMemo(
@@ -157,8 +196,6 @@ export default function LessonDetailScreen() {
     }
   }, [activeTab, availableTabs]);
 
-  // Interactive physics lab: attach the simulation that matches this lesson
-  // when the content does not already carry its own simulation block.
   const labSimKey = useMemo(() => {
     if (!lesson || lesson.subject !== 'physics') return null;
     const hasSimulationBlock = (structuredContent?.blocks ?? []).some((block) => block.type === 'simulation');
@@ -195,27 +232,39 @@ export default function LessonDetailScreen() {
     setIsBookmarked(next);
   }
 
-  const handleScroll = useCallback((event: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
-    const max = Math.max(1, contentSize.height - layoutMeasurement.height);
-    const progress = Math.min(1, Math.max(0, contentOffset.y / max));
-    if (Math.abs(progress - progressRef.current) > 0.004) {
-      progressRef.current = progress;
-      setReadProgress(progress);
-    }
+  const handleScroll = useCallback(
+    (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+      const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
+      const max = Math.max(1, contentSize.height - layoutMeasurement.height);
+      maxScrollRef.current = max;
+      const progress = Math.min(1, Math.max(0, contentOffset.y / max));
+      if (Math.abs(progress - progressRef.current) > 0.004) {
+        progressRef.current = progress;
+        setReadProgress(progress);
+      }
 
-    const y = contentOffset.y + 32;
-    const entries = Object.entries(sectionOffsets.current).sort((a, b) => a[1] - b[1]);
-    let current: string | null = null;
-    for (const [id, offset] of entries) {
-      if (offset <= y) current = id;
-      else break;
-    }
-    if (current !== activeSectionRef.current) {
-      activeSectionRef.current = current;
-      setActiveSectionId(current);
-    }
-  }, []);
+      const percent = Math.round(progress * 100);
+      if (lessonId && Math.abs(percent - recordedPercentRef.current) >= 2) {
+        recordedPercentRef.current = percent;
+        void recordLessonRead(lessonId, percent).then((record) => {
+          setProgressRecord((prev) => (prev?.completed ? prev : { ...record, completed: prev?.completed ?? false }));
+        });
+      }
+
+      const y = contentOffset.y + 32;
+      const entries = Object.entries(sectionOffsets.current).sort((a, b) => a[1] - b[1]);
+      let current: string | null = null;
+      for (const [id, offset] of entries) {
+        if (offset <= y) current = id;
+        else break;
+      }
+      if (current !== activeSectionRef.current) {
+        activeSectionRef.current = current;
+        setActiveSectionId(current);
+      }
+    },
+    [lessonId],
+  );
 
   const jumpToSection = useCallback((id: string) => {
     const offset = sectionOffsets.current[id];
@@ -228,18 +277,26 @@ export default function LessonDetailScreen() {
     sectionOffsets.current[id] = sectionsHostY.current + y;
   }, []);
 
+  const resumeReading = useCallback(() => {
+    if (!progressRecord) return;
+    scrollRef.current?.scrollTo({
+      y: Math.max(0, (progressRecord.read_percent / 100) * maxScrollRef.current - 24),
+      animated: true,
+    });
+  }, [progressRecord]);
+
+  const handleMarkComplete = useCallback(async () => {
+    if (!lessonId) return;
+    const record = await markLessonComplete(lessonId);
+    setProgressRecord(record);
+  }, [lessonId]);
+
   if (!lesson || !structuredContent) {
     return (
       <SafeAreaView style={[styles.safe, { backgroundColor: theme.screen }]}>
         <View style={styles.emptyWrap}>
           <Text style={[styles.emptyTitle, { color: theme.text }]}>Lesson unavailable</Text>
-          <TouchableOpacity
-            style={[styles.emptyBtn, { backgroundColor: theme.accent }]}
-            onPress={() => router.back()}
-            activeOpacity={0.88}
-          >
-            <Text style={styles.emptyBtnText}>Back</Text>
-          </TouchableOpacity>
+          <DSButton theme={theme} label="Back" onPress={() => router.back()} style={{ alignSelf: 'center' }} />
         </View>
       </SafeAreaView>
     );
@@ -252,8 +309,7 @@ export default function LessonDetailScreen() {
     : `${lessonPosition} of ${orderedTopicLessons.length || 1}`;
   const topSubtitle = structuredContent.meta?.chapter_title ?? chapterLabel;
 
-  /* Build the section sequence (Learn tab gets the interactive lab injected
-     right before revision, so the flow stays: idea -> model -> practice). */
+  /* Sections (Learn tab receives the interactive physics lab before revision) */
   const labSectionId = 'physics-lab';
   const sectionNodes: { id: string; node: React.ReactNode }[] = [];
   const outlineEntries: OutlineEntry[] = [];
@@ -329,106 +385,185 @@ export default function LessonDetailScreen() {
     },
   ];
 
+  const showResumeChip =
+    progressRecord !== null &&
+    !progressRecord.completed &&
+    progressRecord.read_percent >= 5 &&
+    progressRecord.read_percent < 99 &&
+    readProgress < 0.04;
+
+  /* ------------------------------------------------------------------ */
+  /*  Layout blocks                                                      */
+  /* ------------------------------------------------------------------ */
+
   const heroBlock = (
-    <LessonHero
-      subject={theme.subjectLabel}
-      topic={lesson.topic}
-      title={lesson.title}
-      summary={lesson.summary}
-      theme={theme}
-      meta={{
-        label: structuredContent.meta?.lesson_label ?? structuredContent.meta?.chapter_title ?? null,
-        chapter: chapterLabel,
-        progress: topicProgressPercent,
-        countLabel: lessonCountLabel,
-        minutes: lesson.estimated_minutes,
-        sectionCount: readingDensity,
-      }}
-    />
+    <FadeInView delay={0}>
+      <View style={{ gap: space.sm }}>
+        <LessonHero
+          subject={theme.subjectLabel}
+          topic={lesson.topic}
+          title={lesson.title}
+          summary={lesson.summary}
+          theme={theme}
+          meta={{
+            label: structuredContent.meta?.lesson_label ?? structuredContent.meta?.chapter_title ?? null,
+            chapter: chapterLabel,
+            progress: topicProgressPercent,
+            countLabel: lessonCountLabel,
+            minutes: lesson.estimated_minutes,
+            sectionCount: readingDensity,
+          }}
+        />
+        <View style={styles.heroChipsRow}>
+          {progressRecord?.completed ? (
+            <DSBadge theme={theme} label="Completed" color={theme.success} />
+          ) : null}
+          {!progressRecord?.completed && (progressRecord?.read_percent ?? 0) > 0 ? (
+            <DSBadge theme={theme} label={`${progressRecord?.read_percent}% read`} color={theme.info} />
+          ) : null}
+          {labSimKey ? <DSBadge theme={theme} label="Interactive lab" color={theme.accent} /> : null}
+        </View>
+        {showResumeChip ? (
+          <TouchableOpacity
+            style={[styles.resumeChip, { backgroundColor: theme.infoSoft, borderColor: `${theme.info}44` }]}
+            onPress={resumeReading}
+            activeOpacity={0.88}
+            accessibilityRole="button"
+            accessibilityLabel={`Resume reading from ${progressRecord?.read_percent} percent`}
+          >
+            <RotateCcw size={13} color={theme.info} strokeWidth={2.4} />
+            <Text style={[styles.resumeChipText, { color: theme.info }]}>
+              Continue where you left off — {progressRecord?.read_percent}% read
+            </Text>
+          </TouchableOpacity>
+        ) : null}
+      </View>
+    </FadeInView>
   );
 
   const pathStrip = (
-    <View style={[styles.pathStrip, { backgroundColor: theme.shell, borderColor: theme.border }]}>
-      {learningPathSteps.map((step, index) => {
-        const Icon = step.icon;
-        const activeColor = step.active ? theme.accent : step.disabled ? theme.muted : theme.text;
-        return (
-          <View key={step.key} style={styles.pathItemWrap}>
-            <TouchableOpacity
-              style={[
-                styles.pathItem,
-                {
-                  backgroundColor: step.active ? theme.accentSoft : theme.shellRaised,
-                  borderColor: step.active ? `${theme.accent}55` : theme.border,
-                  opacity: step.disabled ? 0.55 : 1,
-                },
-              ]}
-              onPress={step.onPress}
-              disabled={step.disabled}
-              activeOpacity={0.88}
-            >
-              <View style={[styles.pathIconWrap, { backgroundColor: step.active ? theme.accent : theme.cardAlt }]}>
-                <Icon size={14} color={step.active ? '#FFFFFF' : activeColor} strokeWidth={2.2} />
-              </View>
-              <View style={styles.pathTextWrap}>
-                <Text style={[styles.pathStepLabel, { color: theme.muted }]}>{`Step ${index + 1}`}</Text>
-                <Text numberOfLines={1} style={[styles.pathLabel, { color: activeColor }]}>
-                  {step.label}
-                </Text>
-              </View>
-            </TouchableOpacity>
-            {index < learningPathSteps.length - 1 ? (
-              <View style={[styles.pathConnector, { backgroundColor: theme.border }]} />
-            ) : null}
-          </View>
-        );
-      })}
-    </View>
+    <FadeInView delay={dsMotion.stagger}>
+      <View style={[styles.pathStrip, { backgroundColor: theme.shell, borderColor: theme.border }]}>
+        {learningPathSteps.map((step, index) => {
+          const Icon = step.icon;
+          const activeColor = step.active ? theme.accent : step.disabled ? theme.muted : theme.text;
+          return (
+            <View key={step.key} style={styles.pathItemWrap}>
+              <TouchableOpacity
+                style={[
+                  styles.pathItem,
+                  {
+                    backgroundColor: step.active ? theme.accentSoft : theme.shellRaised,
+                    borderColor: step.active ? `${theme.accent}55` : theme.border,
+                    opacity: step.disabled ? 0.55 : 1,
+                  },
+                ]}
+                onPress={step.onPress}
+                disabled={step.disabled}
+                activeOpacity={0.88}
+                accessibilityRole="button"
+                accessibilityLabel={`Step ${index + 1}: ${step.label}`}
+              >
+                <View style={[styles.pathIconWrap, { backgroundColor: step.active ? theme.accent : theme.cardAlt }]}>
+                  <Icon size={14} color={step.active ? '#FFFFFF' : activeColor} strokeWidth={2.2} />
+                </View>
+                <View style={styles.pathTextWrap}>
+                  <Text style={[styles.pathStepLabel, { color: theme.muted }]}>{`Step ${index + 1}`}</Text>
+                  <Text numberOfLines={1} style={[styles.pathLabel, { color: activeColor }]}>
+                    {step.label}
+                  </Text>
+                </View>
+              </TouchableOpacity>
+              {index < learningPathSteps.length - 1 ? (
+                <View style={[styles.pathConnector, { backgroundColor: theme.border }]} />
+              ) : null}
+            </View>
+          );
+        })}
+      </View>
+    </FadeInView>
   );
 
   const tabRow = (
-    <View style={[styles.tabRow, { backgroundColor: theme.shell, borderColor: theme.border }]}>
-      {availableTabs.map((tab) => {
-        const active = tab === activeTab;
-        const label = tab.charAt(0).toUpperCase() + tab.slice(1);
-        return (
-          <TouchableOpacity
-            key={tab}
-            style={[styles.tabBtn, active && { backgroundColor: theme.accentSoft }]}
-            onPress={() => setActiveTab(tab)}
-            activeOpacity={0.88}
-          >
-            <Text style={[styles.tabText, { color: active ? theme.accent : theme.muted }]}>{label}</Text>
-          </TouchableOpacity>
-        );
-      })}
-    </View>
+    <FadeInView delay={dsMotion.stagger * 2}>
+      <DSSegmentedControl
+        theme={theme}
+        options={availableTabs.map((tab) => ({ key: tab, label: tab.charAt(0).toUpperCase() + tab.slice(1) }))}
+        value={activeTab}
+        onChange={setActiveTab}
+      />
+    </FadeInView>
   );
 
   const metaStrip = (
-    <View style={[styles.lessonMetaStrip, { backgroundColor: theme.cardAlt, borderColor: theme.border }]}>
-      <View style={styles.lessonMetaItem}>
-        <Text style={[styles.lessonMetaLabel, { color: theme.muted }]}>Track</Text>
-        <Text numberOfLines={1} style={[styles.lessonMetaValue, { color: theme.text }]}>
-          {chapterLabel}
-        </Text>
+    <FadeInView delay={dsMotion.stagger * 3}>
+      <View style={[styles.lessonMetaStrip, { backgroundColor: theme.cardAlt, borderColor: theme.border }]}>
+        <View style={styles.lessonMetaItem}>
+          <Text style={[styles.lessonMetaLabel, { color: theme.muted }]}>Track</Text>
+          <Text numberOfLines={1} style={[styles.lessonMetaValue, { color: theme.text }]}>
+            {chapterLabel}
+          </Text>
+        </View>
+        <View style={[styles.lessonMetaDivider, { backgroundColor: theme.border }]} />
+        <View style={styles.lessonMetaItem}>
+          <Text style={[styles.lessonMetaLabel, { color: theme.muted }]}>Reading</Text>
+          <Text style={[styles.lessonMetaValue, { color: theme.text }]}>{`${lesson.estimated_minutes} min`}</Text>
+        </View>
+        <View style={[styles.lessonMetaDivider, { backgroundColor: theme.border }]} />
+        <View style={styles.lessonMetaItem}>
+          <Text style={[styles.lessonMetaLabel, { color: theme.muted }]}>Sections</Text>
+          <Text style={[styles.lessonMetaValue, { color: theme.text }]}>{String(readingDensity)}</Text>
+        </View>
       </View>
-      <View style={[styles.lessonMetaDivider, { backgroundColor: theme.border }]} />
-      <View style={styles.lessonMetaItem}>
-        <Text style={[styles.lessonMetaLabel, { color: theme.muted }]}>Reading</Text>
-        <Text style={[styles.lessonMetaValue, { color: theme.text }]}>{`${lesson.estimated_minutes} min`}</Text>
-      </View>
-      <View style={[styles.lessonMetaDivider, { backgroundColor: theme.border }]} />
-      <View style={styles.lessonMetaItem}>
-        <Text style={[styles.lessonMetaLabel, { color: theme.muted }]}>Sections</Text>
-        <Text style={[styles.lessonMetaValue, { color: theme.text }]}>{String(readingDensity)}</Text>
-      </View>
-    </View>
+    </FadeInView>
   );
+
+  /** Mobile-only quick access to the two lesson tools (desktop uses the sidebar). */
+  const toolsRow = !isTabletUp ? (
+    <FadeInView delay={dsMotion.stagger * 4}>
+      <View style={styles.toolsRow}>
+        <DSButton
+          theme={theme}
+          label="AI Tutor"
+          icon={Sparkles}
+          variant="ghost"
+          size="sm"
+          fullWidth
+          onPress={() => setTutorOpen(true)}
+          style={styles.toolFlex}
+        />
+        <DSButton
+          theme={theme}
+          label="OmniCalc"
+          icon={Calculator}
+          variant="secondary"
+          size="sm"
+          fullWidth
+          onPress={() => setCalcOpen(true)}
+          style={styles.toolFlex}
+        />
+      </View>
+    </FadeInView>
+  ) : null;
 
   const sectionsBlock =
     activeTab === 'notes' ? (
-      <LessonNoteCard notes={noteLines} theme={theme} />
+      noteLines.length > 0 ? (
+        <View style={styles.notesGrid}>
+          {noteLines.map((line, index) => (
+            <FadeInView key={`${line.slice(0, 24)}-${index}`} delay={Math.min(index * dsMotion.stagger, 440)}>
+              <View style={[styles.noteCard, { backgroundColor: theme.card, borderColor: theme.border, shadowColor: theme.shadow }]}>
+                <View style={[styles.noteIndex, { backgroundColor: theme.accentSoft, borderColor: `${theme.accent}44` }]}>
+                  <Text style={[styles.noteIndexText, { color: theme.accent }]}>{index + 1}</Text>
+                </View>
+                <Text style={[styles.noteText, { color: theme.text }]}>{line}</Text>
+              </View>
+            </FadeInView>
+          ))}
+        </View>
+      ) : (
+        <LessonEmptyState theme={theme} message="This lesson does not have revision notes yet." />
+      )
     ) : sectionNodes.length > 0 ? (
       <View
         style={styles.sectionsHost}
@@ -436,12 +571,9 @@ export default function LessonDetailScreen() {
           sectionsHostY.current = event.nativeEvent.layout.y;
         }}
       >
-        {sectionNodes.map((section) => (
-          <View
-            key={section.id}
-            onLayout={(event) => recordSection(section.id, event.nativeEvent.layout.y)}
-          >
-            {section.node}
+        {sectionNodes.map((section, index) => (
+          <View key={section.id} onLayout={(event) => recordSection(section.id, event.nativeEvent.layout.y)}>
+            <FadeInView delay={Math.min(index * dsMotion.stagger, 440)}>{section.node}</FadeInView>
           </View>
         ))}
       </View>
@@ -449,89 +581,118 @@ export default function LessonDetailScreen() {
       <LessonEmptyState theme={theme} message="This lesson does not have material in this tab yet." />
     );
 
+  const adaptiveCard = (
+    <FadeInView delay={dsMotion.stagger}>
+      <AdaptivePracticeCard
+        theme={theme}
+        lesson={lesson}
+        adaptiveOverview={adaptiveOverview}
+        recentSessions={recentSessions}
+        topicQuestionCount={topicQuestionCount}
+      />
+    </FadeInView>
+  );
+
   const nextStepCard = (
-    <View style={[styles.topicActionCard, { backgroundColor: theme.card, borderColor: theme.border }]}>
-      <View style={styles.topicActionHeader}>
-        <View style={styles.topicActionCopy}>
-          <Text style={[styles.topicActionTitle, { color: theme.text }]}>Test yourself</Text>
-          <Text style={[styles.topicActionSub, { color: theme.muted }]}>
-            {topicQuestionCount} topic question{topicQuestionCount === 1 ? '' : 's'} ready — the last step of this lesson
-          </Text>
+    <FadeInView delay={dsMotion.stagger * 2}>
+      <DSCard theme={theme} elevated padding={space.lg} style={{ borderRadius: 24 }}>
+        <View style={styles.topicActionHeader}>
+          <View style={styles.topicActionCopy}>
+            <Text style={[styles.topicActionTitle, { color: theme.text }]}>Test yourself</Text>
+            <Text style={[styles.topicActionSub, { color: theme.muted }]}>
+              {topicQuestionCount} topic question{topicQuestionCount === 1 ? '' : 's'} ready — the last step of this lesson
+            </Text>
+          </View>
         </View>
-      </View>
-      <View style={styles.topicActionButtons}>
-        <TouchableOpacity
-          style={[styles.secondaryActionBtn, { backgroundColor: theme.shellRaised, borderColor: theme.border }]}
-          onPress={() =>
-            router.push({
-              pathname: '/learn/session/[lessonId]',
-              params: { lessonId: lesson.id, mode: 'practice' },
-            } as any)
-          }
-          activeOpacity={0.88}
-        >
-          <PlayCircle size={16} color={theme.text} strokeWidth={2.2} />
-          <Text style={[styles.secondaryActionText, { color: theme.text }]}>Practice</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={[styles.primaryActionBtn, { backgroundColor: theme.accentStrong }]}
-          onPress={() =>
-            router.push({
-              pathname: '/learn/session/[lessonId]',
-              params: { lessonId: lesson.id, mode: 'test' },
-            } as any)
-          }
-          activeOpacity={0.88}
-        >
-          <SquareCheckBig size={16} color="#FFFFFF" strokeWidth={2.2} />
-          <Text style={styles.primaryActionText}>Test</Text>
-        </TouchableOpacity>
-      </View>
-    </View>
+        <View style={styles.topicActionButtons}>
+          <DSButton
+            theme={theme}
+            label="Practice"
+            icon={BookOpen}
+            variant="secondary"
+            fullWidth
+            onPress={() =>
+              router.push({
+                pathname: '/learn/session/[lessonId]',
+                params: { lessonId: lesson.id, mode: 'practice' },
+              } as any)
+            }
+            style={styles.toolFlex}
+          />
+          <DSButton
+            theme={theme}
+            label="Test"
+            icon={SquareCheckBig}
+            fullWidth
+            onPress={() =>
+              router.push({
+                pathname: '/learn/session/[lessonId]',
+                params: { lessonId: lesson.id, mode: 'test' },
+              } as any)
+            }
+            style={styles.toolFlex}
+          />
+        </View>
+        <DSButton
+          theme={theme}
+          label={progressRecord?.completed ? 'Completed' : 'Mark lesson as complete'}
+          icon={Check}
+          variant={progressRecord?.completed ? 'ghost' : 'secondary'}
+          size="sm"
+          fullWidth
+          disabled={progressRecord?.completed}
+          onPress={() => void handleMarkComplete()}
+        />
+      </DSCard>
+    </FadeInView>
   );
 
   const footerNav = (
-    <View style={[styles.footerNavRow, { backgroundColor: theme.shell, borderColor: theme.border }]}>
-      <TouchableOpacity
-        style={[styles.footerBtn, { backgroundColor: theme.shellRaised, borderColor: theme.border }]}
-        onPress={() => {
-          if (previousLesson) {
-            router.replace(`/learn/${previousLesson.id}` as any);
-          } else {
-            router.back();
-          }
-        }}
-        activeOpacity={0.88}
-      >
-        <ArrowLeft size={16} color={theme.text} strokeWidth={2.2} />
-        <Text style={[styles.footerBtnText, { color: theme.text }]}>Previous</Text>
-      </TouchableOpacity>
-      <View style={styles.footerProgress}>
-        <Clock3 size={15} color={theme.muted} strokeWidth={2.2} />
-        <Text style={[styles.footerProgressText, { color: theme.text }]}>{lessonCountLabel}</Text>
+    <FadeInView delay={dsMotion.stagger * 3}>
+      <View style={[styles.footerNavRow, { backgroundColor: theme.shell, borderColor: theme.border }]}>
+        <DSButton
+          theme={theme}
+          label="Previous"
+          icon={ArrowLeft}
+          variant="secondary"
+          fullWidth
+          onPress={() => {
+            if (previousLesson) {
+              router.replace(`/learn/${previousLesson.id}` as any);
+            } else {
+              router.back();
+            }
+          }}
+          style={styles.toolFlex}
+        />
+        <View style={styles.footerProgress}>
+          <Clock3 size={15} color={theme.muted} strokeWidth={2.2} />
+          <Text style={[styles.footerProgressText, { color: theme.text }]}>{lessonCountLabel}</Text>
+        </View>
+        <DSButton
+          theme={theme}
+          label="Next"
+          variant="primary"
+          fullWidth
+          onPress={() => {
+            if (nextLesson) {
+              router.replace(`/learn/${nextLesson.id}` as any);
+            } else {
+              router.push({
+                pathname: '/learn/session/[lessonId]',
+                params: { lessonId: lesson.id, mode: 'practice' },
+              } as any);
+            }
+          }}
+          style={styles.toolFlex}
+        />
       </View>
-      <TouchableOpacity
-        style={[styles.footerPrimaryBtn, { backgroundColor: theme.accentStrong }]}
-        onPress={() => {
-          if (nextLesson) {
-            router.replace(`/learn/${nextLesson.id}` as any);
-          } else {
-            router.push({
-              pathname: '/learn/session/[lessonId]',
-              params: { lessonId: lesson.id, mode: 'practice' },
-            } as any);
-          }
-        }}
-        activeOpacity={0.88}
-      >
-        <Text style={styles.footerPrimaryBtnText}>Next</Text>
-      </TouchableOpacity>
-    </View>
+    </FadeInView>
   );
 
   const outlineCard =
     outlineEntries.length > 0 ? (
-      <View style={[styles.outlineCard, { backgroundColor: theme.card, borderColor: theme.border }]}>
+      <DSCard theme={theme} padding={space.md}>
         <View style={styles.outlineHeader}>
           <ListOrdered size={14} color={theme.accent} strokeWidth={2.2} />
           <Text style={[styles.outlineTitle, { color: theme.text }]}>On this page</Text>
@@ -542,17 +703,19 @@ export default function LessonDetailScreen() {
             return (
               <TouchableOpacity
                 key={entry.id}
-                style={[
-                  styles.outlineItem,
-                  active && { backgroundColor: theme.accentSoft, borderColor: `${theme.accent}44` },
-                ]}
+                style={[styles.outlineItem, active && { backgroundColor: theme.accentSoft, borderColor: `${theme.accent}44` }]}
                 onPress={() => jumpToSection(entry.id)}
                 activeOpacity={0.85}
+                accessibilityRole="button"
+                accessibilityLabel={`Jump to ${entry.title}`}
               >
                 <View
                   style={[
                     styles.outlineIndex,
-                    { backgroundColor: active ? theme.accent : theme.shellRaised, borderColor: active ? theme.accent : theme.border },
+                    {
+                      backgroundColor: active ? theme.accent : theme.shellRaised,
+                      borderColor: active ? theme.accent : theme.border,
+                    },
                   ]}
                 >
                   <Text style={[styles.outlineIndexText, { color: active ? '#FFFFFF' : theme.muted }]}>{index + 1}</Text>
@@ -569,8 +732,30 @@ export default function LessonDetailScreen() {
             );
           })}
         </View>
-      </View>
+      </DSCard>
     ) : null;
+
+  const omniCalcCard = (
+    <DSCard theme={theme} padding={space.md}>
+      <View style={styles.toolCardHeader}>
+        <View style={[styles.toolCardIcon, { backgroundColor: theme.infoSoft, borderColor: `${theme.info}44` }]}>
+          <Calculator size={15} color={theme.info} strokeWidth={2.2} />
+        </View>
+        <View style={styles.toolCardText}>
+          <Text style={[styles.toolCardTitle, { color: theme.text }]}>OmniCalc</Text>
+          <Text style={[styles.toolCardSub, { color: theme.muted }]}>Formula solver matched to this lesson</Text>
+        </View>
+      </View>
+      <DSButton
+        theme={theme}
+        label="Open OmniCalc"
+        onPress={() => setCalcOpen(true)}
+        variant="secondary"
+        size="sm"
+        fullWidth
+      />
+    </DSCard>
+  );
 
   /* ------------------------------------------------------------------ */
   /*  Header                                                             */
@@ -579,14 +764,7 @@ export default function LessonDetailScreen() {
   const header = (
     <View style={[styles.topBar, { backgroundColor: theme.shell, borderBottomColor: theme.border }]}>
       <View style={[styles.topBarInner, isDesktop && styles.topBarInnerDesktop]}>
-        <TouchableOpacity
-          style={[styles.iconBtn, { backgroundColor: theme.shellRaised, borderColor: theme.border }]}
-          onPress={() => router.back()}
-          activeOpacity={0.88}
-          accessibilityLabel="Back"
-        >
-          <ArrowLeft size={20} color={theme.text} strokeWidth={2.1} />
-        </TouchableOpacity>
+        <DSIconButton theme={theme} icon={ArrowLeft} onPress={() => router.back()} label="Back" size={20} />
         <View style={styles.topBarTitleWrap}>
           <Text numberOfLines={1} style={[styles.topBarTitle, { color: theme.accent }]}>
             {theme.subjectLabel}
@@ -597,30 +775,17 @@ export default function LessonDetailScreen() {
         </View>
         <View style={styles.topBarActions}>
           {!isTabletUp ? (
-            <TouchableOpacity
-              style={[styles.iconBtn, { backgroundColor: theme.accentSoft, borderColor: `${theme.accent}44` }]}
-              onPress={() => setTutorOpen(true)}
-              activeOpacity={0.88}
-              accessibilityLabel="Open AI tutor"
-            >
-              <Sparkles size={18} color={theme.accent} strokeWidth={2.1} />
-            </TouchableOpacity>
+            <DSIconButton theme={theme} icon={Calculator} onPress={() => setCalcOpen(true)} label="Open OmniCalc" />
           ) : null}
-          <TouchableOpacity
-            style={[styles.iconBtn, { backgroundColor: theme.shellRaised, borderColor: theme.border }]}
-            onPress={() => router.push('/search' as any)}
-            activeOpacity={0.88}
-            accessibilityLabel="Search"
-          >
-            <Search size={18} color={theme.text} strokeWidth={2.1} />
-          </TouchableOpacity>
+          <DSIconButton theme={theme} icon={Search} onPress={() => router.push('/search' as any)} label="Search" />
           <TouchableOpacity
             style={[styles.iconBtn, { backgroundColor: theme.shellRaised, borderColor: theme.border }]}
             onPress={() => void handleToggleBookmark()}
             activeOpacity={0.88}
-            accessibilityLabel="Bookmark lesson"
+            accessibilityRole="button"
+            accessibilityLabel={isBookmarked ? 'Remove bookmark' : 'Bookmark lesson'}
           >
-            <Bookmark
+            <BookmarkIcon
               size={18}
               color={isBookmarked ? theme.accent : theme.text}
               fill={isBookmarked ? theme.accent : 'transparent'}
@@ -629,14 +794,12 @@ export default function LessonDetailScreen() {
           </TouchableOpacity>
         </View>
       </View>
-      <View style={[styles.readProgressTrack, { backgroundColor: theme.border }]}>
-        <View style={[styles.readProgressFill, { backgroundColor: theme.accent, width: `${readProgress * 100}%` }]} />
-      </View>
+      <DSProgressBar theme={theme} progress={readProgress} height={2.5} trackColor={theme.border} />
     </View>
   );
 
   /* ------------------------------------------------------------------ */
-  /*  Main column (shared across layouts)                                */
+  /*  Main column                                                        */
   /* ------------------------------------------------------------------ */
 
   const mainColumn = (
@@ -653,7 +816,9 @@ export default function LessonDetailScreen() {
         {pathStrip}
         {tabRow}
         {metaStrip}
+        {toolsRow}
         {sectionsBlock}
+        {adaptiveCard}
         {nextStepCard}
         {footerNav}
       </View>
@@ -675,7 +840,7 @@ export default function LessonDetailScreen() {
             style={[
               styles.sidebar,
               {
-                width: isDesktop ? 392 : 336,
+                width: isDesktop ? dsLayout.sidebarDesktop : dsLayout.sidebarTablet,
                 borderLeftColor: theme.border,
                 backgroundColor: theme.shell,
               },
@@ -685,6 +850,7 @@ export default function LessonDetailScreen() {
               {tutorContext ? <AiTutorPanel theme={theme} context={tutorContext} fillHeight /> : null}
             </View>
             <ScrollView style={styles.sidebarBottom} contentContainerStyle={styles.sidebarBottomContent} showsVerticalScrollIndicator={false}>
+              {omniCalcCard}
               {outlineCard}
               <View style={[styles.sidebarHintCard, { backgroundColor: theme.cardAlt, borderColor: theme.border }]}>
                 <Sparkles size={13} color={theme.accent} strokeWidth={2.2} />
@@ -699,31 +865,37 @@ export default function LessonDetailScreen() {
         <View style={styles.mobileWrap}>{mainColumn}</View>
       )}
 
-      {!isTabletUp ? (
-        <>
-          <TouchableOpacity
-            style={[styles.tutorFab, { backgroundColor: theme.accentStrong, shadowColor: theme.shadow, bottom: 22 + insets.bottom }]}
-            onPress={() => setTutorOpen(true)}
-            activeOpacity={0.9}
-            accessibilityLabel="Open AI tutor"
-          >
-            <Sparkles size={18} color="#FFFFFF" strokeWidth={2.2} />
-            <Text style={styles.tutorFabText}>Tutor</Text>
-          </TouchableOpacity>
-
-          <Modal visible={tutorOpen} animationType="slide" transparent onRequestClose={() => setTutorOpen(false)}>
-            <View style={styles.tutorModalBackdrop}>
-              <TouchableOpacity style={styles.tutorModalDismiss} activeOpacity={1} onPress={() => setTutorOpen(false)} />
-              <View style={[styles.tutorSheet, { backgroundColor: theme.shell, borderColor: theme.border }]}>
-                {tutorOpen && tutorContext ? (
-                  <AiTutorPanel theme={theme} context={tutorContext} onClose={() => setTutorOpen(false)} fillHeight />
-                ) : null}
-              </View>
-            </View>
-          </Modal>
-        </>
+      {tutorContext ? (
+        <AiTutorSheet theme={theme} visible={tutorOpen} onClose={() => setTutorOpen(false)} context={tutorContext} />
       ) : null}
+
+      <OmniCalcSheet
+        theme={theme}
+        visible={calcOpen}
+        onClose={() => setCalcOpen(false)}
+        lessonTitle={lesson.title}
+        topic={lesson.topic}
+      />
     </SafeAreaView>
+  );
+}
+
+/** Mobile tutor presentation: the DS sheet hosting the tutor panel. */
+function AiTutorSheet({
+  theme,
+  visible,
+  onClose,
+  context,
+}: {
+  theme: DSTheme;
+  visible: boolean;
+  onClose: () => void;
+  context: TutorContext;
+}) {
+  return (
+    <DSSheet theme={theme} visible={visible} onClose={onClose} height="84%">
+      {visible ? <AiTutorPanel theme={theme} context={context} onClose={onClose} fillHeight /> : null}
+    </DSSheet>
   );
 }
 
@@ -744,7 +916,7 @@ const styles = StyleSheet.create({
   },
   topBarInnerDesktop: {
     alignSelf: 'center',
-    maxWidth: 1440,
+    maxWidth: dsLayout.pageMaxWidth,
   },
   topBarTitle: {
     textAlign: 'center',
@@ -765,6 +937,7 @@ const styles = StyleSheet.create({
   topBarActions: {
     flexDirection: 'row',
     gap: 8,
+    alignItems: 'center',
   },
   iconBtn: {
     width: 40,
@@ -773,13 +946,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  readProgressTrack: {
-    height: 2.5,
-    width: '100%',
-  },
-  readProgressFill: {
-    height: '100%',
   },
   scroll: {
     flex: 1,
@@ -798,10 +964,10 @@ const styles = StyleSheet.create({
     gap: 16,
     alignSelf: 'center',
     width: '100%',
-    maxWidth: 860,
+    maxWidth: dsLayout.contentMaxWidth,
   },
   contentDesktop: {
-    maxWidth: 780,
+    maxWidth: dsLayout.readingMaxWidth,
   },
   mobileWrap: {
     flex: 1,
@@ -839,6 +1005,24 @@ const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 17,
     fontWeight: '600',
+  },
+  heroChipsRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  resumeChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7,
+    borderWidth: 1,
+    borderRadius: 14,
+    paddingHorizontal: 12,
+    paddingVertical: 9,
+  },
+  resumeChipText: {
+    fontSize: 12.5,
+    fontWeight: '800',
   },
   pathStrip: {
     flexDirection: 'row',
@@ -891,26 +1075,6 @@ const styles = StyleSheet.create({
     height: 2,
     borderRadius: 1,
   },
-  tabRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 6,
-    borderWidth: 1,
-    borderRadius: 18,
-    gap: 6,
-  },
-  tabBtn: {
-    flex: 1,
-    minHeight: 40,
-    borderRadius: 14,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 10,
-  },
-  tabText: {
-    fontSize: 13,
-    fontWeight: '800',
-  },
   lessonMetaStrip: {
     borderWidth: 1,
     borderRadius: 18,
@@ -940,14 +1104,49 @@ const styles = StyleSheet.create({
     width: 1,
     alignSelf: 'stretch',
   },
+  toolsRow: {
+    flexDirection: 'row',
+    gap: 10,
+  },
+  toolFlex: {
+    flex: 1,
+  },
   sectionsHost: {
     gap: 14,
   },
-  outlineCard: {
-    borderWidth: 1,
-    borderRadius: 20,
-    padding: 12,
+  notesGrid: {
+    gap: 12,
+  },
+  noteCard: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
     gap: 10,
+    borderWidth: 1,
+    borderRadius: 18,
+    padding: 13,
+    shadowOpacity: 0.08,
+    shadowRadius: 14,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 1,
+  },
+  noteIndex: {
+    width: 24,
+    height: 24,
+    borderRadius: 8,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 1,
+  },
+  noteIndexText: {
+    fontSize: 11,
+    fontWeight: '800',
+  },
+  noteText: {
+    flex: 1,
+    fontSize: 13.5,
+    lineHeight: 20,
+    fontWeight: '500',
   },
   outlineHeader: {
     flexDirection: 'row',
@@ -999,11 +1198,31 @@ const styles = StyleSheet.create({
     lineHeight: 17,
     fontWeight: '700',
   },
-  topicActionCard: {
+  toolCardHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 9,
+  },
+  toolCardIcon: {
+    width: 30,
+    height: 30,
+    borderRadius: 10,
     borderWidth: 1,
-    borderRadius: 24,
-    padding: 16,
-    gap: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  toolCardText: {
+    flex: 1,
+    minWidth: 0,
+    gap: 1,
+  },
+  toolCardTitle: {
+    fontSize: 13.5,
+    fontWeight: '800',
+  },
+  toolCardSub: {
+    fontSize: 11,
+    fontWeight: '600',
   },
   topicActionHeader: {
     flexDirection: 'row',
@@ -1025,34 +1244,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 10,
   },
-  secondaryActionBtn: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    borderWidth: 1,
-    borderRadius: 16,
-    paddingVertical: 14,
-  },
-  secondaryActionText: {
-    fontSize: 14,
-    fontWeight: '800',
-  },
-  primaryActionBtn: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    borderRadius: 16,
-    paddingVertical: 14,
-  },
-  primaryActionText: {
-    color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '800',
-  },
   footerNavRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -1061,34 +1252,8 @@ const styles = StyleSheet.create({
     padding: 10,
     gap: 10,
   },
-  footerBtn: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    borderWidth: 1,
-    borderRadius: 16,
-    paddingVertical: 14,
-  },
-  footerBtnText: {
-    fontSize: 14,
-    fontWeight: '800',
-  },
-  footerPrimaryBtn: {
-    flex: 1,
-    borderRadius: 16,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: 14,
-  },
-  footerPrimaryBtnText: {
-    color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '800',
-  },
   footerProgress: {
-    minWidth: 88,
+    minWidth: 76,
     alignItems: 'center',
     justifyContent: 'center',
     gap: 4,
@@ -1096,42 +1261,6 @@ const styles = StyleSheet.create({
   footerProgressText: {
     fontSize: 12,
     fontWeight: '700',
-  },
-  tutorFab: {
-    position: 'absolute',
-    right: 16,
-    bottom: 22,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 7,
-    borderRadius: 999,
-    paddingHorizontal: 16,
-    paddingVertical: 13,
-    shadowOpacity: 0.35,
-    shadowRadius: 14,
-    shadowOffset: { width: 0, height: 8 },
-    elevation: 8,
-  },
-  tutorFabText: {
-    color: '#FFFFFF',
-    fontSize: 13.5,
-    fontWeight: '800',
-  },
-  tutorModalBackdrop: {
-    flex: 1,
-    backgroundColor: 'rgba(2, 6, 23, 0.55)',
-    justifyContent: 'flex-end',
-  },
-  tutorModalDismiss: {
-    flex: 1,
-  },
-  tutorSheet: {
-    height: '84%',
-    borderTopLeftRadius: 26,
-    borderTopRightRadius: 26,
-    borderWidth: 1,
-    overflow: 'hidden',
-    paddingTop: 4,
   },
   emptyWrap: {
     flex: 1,
@@ -1142,16 +1271,6 @@ const styles = StyleSheet.create({
   },
   emptyTitle: {
     fontSize: 22,
-    fontWeight: '800',
-  },
-  emptyBtn: {
-    borderRadius: 16,
-    paddingHorizontal: 18,
-    paddingVertical: 12,
-  },
-  emptyBtnText: {
-    color: '#FFFFFF',
-    fontSize: 15,
     fontWeight: '800',
   },
 });

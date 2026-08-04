@@ -1,4 +1,5 @@
 import { View, Text, StyleSheet } from 'react-native';
+import { elevation, eyebrow, radius, space } from '@/components/ds';
 
 interface StatCardProps {
   label: string;
@@ -7,6 +8,10 @@ interface StatCardProps {
   accent?: string;
 }
 
+/**
+ * App-wide stat tile. Props are unchanged; spacing, radius, elevation and
+ * type now come from the design system tokens.
+ */
 export default function StatCard({ label, value, subtitle, accent = '#1D4ED8' }: StatCardProps) {
   return (
     <View style={styles.card}>
@@ -22,38 +27,34 @@ const styles = StyleSheet.create({
   card: {
     flex: 1,
     backgroundColor: '#fff',
-    borderRadius: 18,
-    paddingHorizontal: 16,
-    paddingVertical: 18,
+    borderRadius: radius.lg,
+    paddingHorizontal: space.lg,
+    paddingVertical: space.lg + space.xxs,
     alignItems: 'flex-start',
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.06,
-    shadowRadius: 10,
-    elevation: 2,
-    margin: 4,
+    ...elevation.card,
+    margin: space.xs,
   },
   accentBar: {
     width: 36,
     height: 4,
-    borderRadius: 999,
-    marginBottom: 12,
+    borderRadius: radius.pill,
+    marginBottom: space.md,
   },
   value: {
     fontSize: 30,
     fontWeight: '800',
-    marginBottom: 4,
+    marginBottom: space.xs,
   },
   label: {
+    ...eyebrow,
     fontSize: 11,
     color: '#94A3B8',
-    fontWeight: '600',
-    textTransform: 'uppercase',
     letterSpacing: 0.9,
   },
   subtitle: {
     fontSize: 11,
     color: '#94A3B8',
-    marginTop: 2,
+    marginTop: space.xxs,
   },
 });
