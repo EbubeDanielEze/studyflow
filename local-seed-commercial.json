@@ -1,0 +1,1010 @@
+[
+  {
+    "subject": "literature",
+    "exam_type": "WAEC",
+    "year": 2020,
+    "question_text": "A narrative written in prose form is called",
+    "options": [
+      {
+        "label": "A",
+        "text": "a poem"
+      },
+      {
+        "label": "B",
+        "text": "a novel"
+      },
+      {
+        "label": "C",
+        "text": "an ode"
+      },
+      {
+        "label": "D",
+        "text": "a dirge"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "A novel is an extended prose narrative.",
+    "difficulty": "easy",
+    "topic": "Prose"
+  },
+  {
+    "subject": "literature",
+    "exam_type": "JAMB",
+    "year": 2021,
+    "question_text": "The central idea in a literary work is its",
+    "options": [
+      {
+        "label": "A",
+        "text": "plot twist"
+      },
+      {
+        "label": "B",
+        "text": "theme"
+      },
+      {
+        "label": "C",
+        "text": "setting"
+      },
+      {
+        "label": "D",
+        "text": "character list"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Theme is the central idea or message of a literary work.",
+    "difficulty": "easy",
+    "topic": "Literary Appreciation"
+  },
+  {
+    "subject": "literature",
+    "exam_type": "WAEC",
+    "year": 2019,
+    "question_text": "A tragedy is a play that",
+    "options": [
+      {
+        "label": "A",
+        "text": "ends happily always"
+      },
+      {
+        "label": "B",
+        "text": "deals with serious events and often ends sadly"
+      },
+      {
+        "label": "C",
+        "text": "contains only songs"
+      },
+      {
+        "label": "D",
+        "text": "is meant only for children"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "A tragedy is a serious drama that usually ends in suffering.",
+    "difficulty": "easy",
+    "topic": "Drama"
+  },
+  {
+    "subject": "literature",
+    "exam_type": "JAMB",
+    "year": 2018,
+    "question_text": "The person through whose eyes a story is told is the",
+    "options": [
+      {
+        "label": "A",
+        "text": "narrator"
+      },
+      {
+        "label": "B",
+        "text": "audience"
+      },
+      {
+        "label": "C",
+        "text": "critic"
+      },
+      {
+        "label": "D",
+        "text": "publisher"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "The narrator is the voice that tells the story.",
+    "difficulty": "easy",
+    "topic": "Prose"
+  },
+  {
+    "subject": "literature",
+    "exam_type": "WAEC",
+    "year": 2022,
+    "question_text": "Repetition of initial consonant sounds is",
+    "options": [
+      {
+        "label": "A",
+        "text": "alliteration"
+      },
+      {
+        "label": "B",
+        "text": "assonance"
+      },
+      {
+        "label": "C",
+        "text": "imagery"
+      },
+      {
+        "label": "D",
+        "text": "satire"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "Alliteration is repetition of initial consonant sounds.",
+    "difficulty": "medium",
+    "topic": "Figures of Speech"
+  },
+  {
+    "subject": "literature",
+    "exam_type": "JAMB",
+    "year": 2020,
+    "question_text": "The time and place of action in a literary work form the",
+    "options": [
+      {
+        "label": "A",
+        "text": "theme"
+      },
+      {
+        "label": "B",
+        "text": "setting"
+      },
+      {
+        "label": "C",
+        "text": "climax"
+      },
+      {
+        "label": "D",
+        "text": "conflict"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Setting refers to where and when events occur.",
+    "difficulty": "easy",
+    "topic": "Themes and Setting"
+  },
+  {
+    "subject": "literature",
+    "exam_type": "WAEC",
+    "year": 2017,
+    "question_text": "The use of words to create mental pictures is",
+    "options": [
+      {
+        "label": "A",
+        "text": "imagery"
+      },
+      {
+        "label": "B",
+        "text": "rhythm"
+      },
+      {
+        "label": "C",
+        "text": "irony"
+      },
+      {
+        "label": "D",
+        "text": "pun"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "Imagery appeals to the senses and creates mental pictures.",
+    "difficulty": "easy",
+    "topic": "Poetry"
+  },
+  {
+    "subject": "literature",
+    "exam_type": "JAMB",
+    "year": 2023,
+    "question_text": "A character that remains unchanged throughout a story is",
+    "options": [
+      {
+        "label": "A",
+        "text": "dynamic"
+      },
+      {
+        "label": "B",
+        "text": "flat"
+      },
+      {
+        "label": "C",
+        "text": "round"
+      },
+      {
+        "label": "D",
+        "text": "heroic"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "A flat character is usually one-dimensional.",
+    "difficulty": "medium",
+    "topic": "Characterization"
+  },
+  {
+    "subject": "literature",
+    "exam_type": "WAEC",
+    "year": 2021,
+    "question_text": "A short memorable saying that states a general truth is a",
+    "options": [
+      {
+        "label": "A",
+        "text": "proverb"
+      },
+      {
+        "label": "B",
+        "text": "stanza"
+      },
+      {
+        "label": "C",
+        "text": "scene"
+      },
+      {
+        "label": "D",
+        "text": "chorus"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "A proverb states a general truth or advice.",
+    "difficulty": "easy",
+    "topic": "Literary Appreciation"
+  },
+  {
+    "subject": "commerce",
+    "exam_type": "WAEC",
+    "year": 2020,
+    "question_text": "Wholesale trade involves buying goods in",
+    "options": [
+      {
+        "label": "A",
+        "text": "small quantities for final consumers"
+      },
+      {
+        "label": "B",
+        "text": "bulk for resale"
+      },
+      {
+        "label": "C",
+        "text": "single units only"
+      },
+      {
+        "label": "D",
+        "text": "foreign currency only"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Wholesalers buy in bulk and resell.",
+    "difficulty": "easy",
+    "topic": "Trade"
+  },
+  {
+    "subject": "commerce",
+    "exam_type": "JAMB",
+    "year": 2021,
+    "question_text": "The document used to request payment from a buyer is the",
+    "options": [
+      {
+        "label": "A",
+        "text": "invoice"
+      },
+      {
+        "label": "B",
+        "text": "receipt"
+      },
+      {
+        "label": "C",
+        "text": "consignment note"
+      },
+      {
+        "label": "D",
+        "text": "cheque book"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "An invoice states the amount a buyer should pay.",
+    "difficulty": "easy",
+    "topic": "Documents"
+  },
+  {
+    "subject": "commerce",
+    "exam_type": "WAEC",
+    "year": 2019,
+    "question_text": "Insurance is a contract of",
+    "options": [
+      {
+        "label": "A",
+        "text": "employment"
+      },
+      {
+        "label": "B",
+        "text": "indemnity"
+      },
+      {
+        "label": "C",
+        "text": "friendship"
+      },
+      {
+        "label": "D",
+        "text": "production"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Insurance contracts commonly operate on indemnity.",
+    "difficulty": "medium",
+    "topic": "Insurance"
+  },
+  {
+    "subject": "commerce",
+    "exam_type": "JAMB",
+    "year": 2018,
+    "question_text": "Advertising is important because it",
+    "options": [
+      {
+        "label": "A",
+        "text": "hides goods from buyers"
+      },
+      {
+        "label": "B",
+        "text": "creates awareness of goods and services"
+      },
+      {
+        "label": "C",
+        "text": "stops communication"
+      },
+      {
+        "label": "D",
+        "text": "prevents transport"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Advertising informs buyers about goods and services.",
+    "difficulty": "easy",
+    "topic": "Advertising"
+  },
+  {
+    "subject": "commerce",
+    "exam_type": "WAEC",
+    "year": 2022,
+    "question_text": "Warehousing helps producers mainly by",
+    "options": [
+      {
+        "label": "A",
+        "text": "destroying excess goods"
+      },
+      {
+        "label": "B",
+        "text": "storing goods until needed"
+      },
+      {
+        "label": "C",
+        "text": "raising transport fare"
+      },
+      {
+        "label": "D",
+        "text": "reducing production to zero"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Warehouses store goods safely until needed.",
+    "difficulty": "easy",
+    "topic": "Warehousing"
+  },
+  {
+    "subject": "commerce",
+    "exam_type": "JAMB",
+    "year": 2020,
+    "question_text": "The process of sending goods by one trader to another for sale is",
+    "options": [
+      {
+        "label": "A",
+        "text": "consignment"
+      },
+      {
+        "label": "B",
+        "text": "insurance"
+      },
+      {
+        "label": "C",
+        "text": "branding"
+      },
+      {
+        "label": "D",
+        "text": "foreclosure"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "Consignment is sending goods to another party for sale.",
+    "difficulty": "medium",
+    "topic": "Trade"
+  },
+  {
+    "subject": "commerce",
+    "exam_type": "WAEC",
+    "year": 2017,
+    "question_text": "Road, rail, air, and water are forms of",
+    "options": [
+      {
+        "label": "A",
+        "text": "communication"
+      },
+      {
+        "label": "B",
+        "text": "transportation"
+      },
+      {
+        "label": "C",
+        "text": "advertising"
+      },
+      {
+        "label": "D",
+        "text": "insurance"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "These are the major modes of transportation.",
+    "difficulty": "easy",
+    "topic": "Transportation"
+  },
+  {
+    "subject": "commerce",
+    "exam_type": "JAMB",
+    "year": 2023,
+    "question_text": "A business owned by one person is a",
+    "options": [
+      {
+        "label": "A",
+        "text": "partnership"
+      },
+      {
+        "label": "B",
+        "text": "sole proprietorship"
+      },
+      {
+        "label": "C",
+        "text": "co-operative"
+      },
+      {
+        "label": "D",
+        "text": "public corporation"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "A sole proprietorship has one owner.",
+    "difficulty": "easy",
+    "topic": "Occupation"
+  },
+  {
+    "subject": "commerce",
+    "exam_type": "WAEC",
+    "year": 2021,
+    "question_text": "Banking services include all except",
+    "options": [
+      {
+        "label": "A",
+        "text": "accepting deposits"
+      },
+      {
+        "label": "B",
+        "text": "granting loans"
+      },
+      {
+        "label": "C",
+        "text": "manufacturing cars"
+      },
+      {
+        "label": "D",
+        "text": "transferring money"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "Banks provide financial services, not car manufacturing.",
+    "difficulty": "easy",
+    "topic": "Banking"
+  },
+  {
+    "subject": "accounting",
+    "exam_type": "WAEC",
+    "year": 2020,
+    "question_text": "The book of original entry is the",
+    "options": [
+      {
+        "label": "A",
+        "text": "ledger"
+      },
+      {
+        "label": "B",
+        "text": "journal"
+      },
+      {
+        "label": "C",
+        "text": "trial balance"
+      },
+      {
+        "label": "D",
+        "text": "balance sheet"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Transactions are first recorded in the journal.",
+    "difficulty": "easy",
+    "topic": "Journals"
+  },
+  {
+    "subject": "accounting",
+    "exam_type": "JAMB",
+    "year": 2021,
+    "question_text": "The left-hand side of an account is called the",
+    "options": [
+      {
+        "label": "A",
+        "text": "credit side"
+      },
+      {
+        "label": "B",
+        "text": "debit side"
+      },
+      {
+        "label": "C",
+        "text": "balance side"
+      },
+      {
+        "label": "D",
+        "text": "entry side"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "The debit side is on the left.",
+    "difficulty": "easy",
+    "topic": "Ledgers"
+  },
+  {
+    "subject": "accounting",
+    "exam_type": "WAEC",
+    "year": 2019,
+    "question_text": "A trial balance is prepared to test the",
+    "options": [
+      {
+        "label": "A",
+        "text": "profit of the business"
+      },
+      {
+        "label": "B",
+        "text": "arithmetical accuracy of entries"
+      },
+      {
+        "label": "C",
+        "text": "cash in hand only"
+      },
+      {
+        "label": "D",
+        "text": "value of stock only"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Trial balance checks whether debits equal credits.",
+    "difficulty": "easy",
+    "topic": "Trial Balance"
+  },
+  {
+    "subject": "accounting",
+    "exam_type": "JAMB",
+    "year": 2018,
+    "question_text": "Depreciation is the",
+    "options": [
+      {
+        "label": "A",
+        "text": "increase in value of fixed assets"
+      },
+      {
+        "label": "B",
+        "text": "reduction in value of fixed assets over time"
+      },
+      {
+        "label": "C",
+        "text": "purchase of new assets"
+      },
+      {
+        "label": "D",
+        "text": "sale of all fixed assets"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Depreciation is the reduction in value of fixed assets over time.",
+    "difficulty": "easy",
+    "topic": "Depreciation"
+  },
+  {
+    "subject": "accounting",
+    "exam_type": "WAEC",
+    "year": 2022,
+    "question_text": "Cash discount is usually allowed to encourage",
+    "options": [
+      {
+        "label": "A",
+        "text": "late payment"
+      },
+      {
+        "label": "B",
+        "text": "prompt payment"
+      },
+      {
+        "label": "C",
+        "text": "bad debts"
+      },
+      {
+        "label": "D",
+        "text": "double entry errors"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Cash discount encourages prompt payment.",
+    "difficulty": "easy",
+    "topic": "Cash Book"
+  },
+  {
+    "subject": "accounting",
+    "exam_type": "JAMB",
+    "year": 2020,
+    "question_text": "The statement showing assets and liabilities at a date is the",
+    "options": [
+      {
+        "label": "A",
+        "text": "journal"
+      },
+      {
+        "label": "B",
+        "text": "trading account"
+      },
+      {
+        "label": "C",
+        "text": "balance sheet"
+      },
+      {
+        "label": "D",
+        "text": "cash book"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "A balance sheet shows financial position at a given date.",
+    "difficulty": "easy",
+    "topic": "Final Accounts"
+  },
+  {
+    "subject": "accounting",
+    "exam_type": "WAEC",
+    "year": 2017,
+    "question_text": "An account that records goods returned to suppliers is the",
+    "options": [
+      {
+        "label": "A",
+        "text": "sales returns account"
+      },
+      {
+        "label": "B",
+        "text": "purchases returns account"
+      },
+      {
+        "label": "C",
+        "text": "discount allowed account"
+      },
+      {
+        "label": "D",
+        "text": "capital account"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Goods returned to suppliers are recorded in purchases returns.",
+    "difficulty": "medium",
+    "topic": "Journals"
+  },
+  {
+    "subject": "accounting",
+    "exam_type": "JAMB",
+    "year": 2023,
+    "question_text": "Capital introduced by the owner increases the",
+    "options": [
+      {
+        "label": "A",
+        "text": "drawings account"
+      },
+      {
+        "label": "B",
+        "text": "capital account"
+      },
+      {
+        "label": "C",
+        "text": "sales account"
+      },
+      {
+        "label": "D",
+        "text": "purchases account"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Capital introduced increases the capital account.",
+    "difficulty": "easy",
+    "topic": "Accounting Basics"
+  },
+  {
+    "subject": "accounting",
+    "exam_type": "WAEC",
+    "year": 2021,
+    "question_text": "Control accounts are useful mainly for",
+    "options": [
+      {
+        "label": "A",
+        "text": "recording poems"
+      },
+      {
+        "label": "B",
+        "text": "checking debtors and creditors balances"
+      },
+      {
+        "label": "C",
+        "text": "measuring temperature"
+      },
+      {
+        "label": "D",
+        "text": "tracking weather changes"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Control accounts summarize and check personal ledger balances.",
+    "difficulty": "medium",
+    "topic": "Control Accounts"
+  },
+  {
+    "subject": "christian_religious_studies",
+    "exam_type": "WAEC",
+    "year": 2020,
+    "question_text": "Who led the Israelites out of Egypt?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Joseph"
+      },
+      {
+        "label": "B",
+        "text": "Moses"
+      },
+      {
+        "label": "C",
+        "text": "Joshua"
+      },
+      {
+        "label": "D",
+        "text": "Samuel"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Moses led the Israelites out of Egypt under God's direction. Scripture reference: Exodus 3:10 and Exodus 12:31-42.",
+    "difficulty": "easy",
+    "topic": "Old Testament"
+  },
+  {
+    "subject": "christian_religious_studies",
+    "exam_type": "JAMB",
+    "year": 2021,
+    "question_text": "Jesus taught the Sermon on the Mount in",
+    "options": [
+      {
+        "label": "A",
+        "text": "Matthew"
+      },
+      {
+        "label": "B",
+        "text": "Acts"
+      },
+      {
+        "label": "C",
+        "text": "Romans"
+      },
+      {
+        "label": "D",
+        "text": "Revelation"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "The Sermon on the Mount is recorded in Matthew, especially Matthew chapters 5 to 7. Scripture reference: Matthew 5:1-12.",
+    "difficulty": "easy",
+    "topic": "New Testament"
+  },
+  {
+    "subject": "christian_religious_studies",
+    "exam_type": "WAEC",
+    "year": 2019,
+    "question_text": "The fruit of the Spirit includes",
+    "options": [
+      {
+        "label": "A",
+        "text": "envy"
+      },
+      {
+        "label": "B",
+        "text": "love"
+      },
+      {
+        "label": "C",
+        "text": "hatred"
+      },
+      {
+        "label": "D",
+        "text": "violence"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Love is one of the fruits of the Spirit listed by Paul. Scripture reference: Galatians 5:22-23.",
+    "difficulty": "easy",
+    "topic": "Christian Living"
+  },
+  {
+    "subject": "christian_religious_studies",
+    "exam_type": "JAMB",
+    "year": 2018,
+    "question_text": "The parable of the Good Samaritan teaches",
+    "options": [
+      {
+        "label": "A",
+        "text": "hatred for strangers"
+      },
+      {
+        "label": "B",
+        "text": "love for one's neighbour"
+      },
+      {
+        "label": "C",
+        "text": "revenge"
+      },
+      {
+        "label": "D",
+        "text": "material greed"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "The parable teaches compassion, mercy, and practical love for one's neighbour. Scripture reference: Luke 10:25-37.",
+    "difficulty": "easy",
+    "topic": "Parables"
+  },
+  {
+    "subject": "christian_religious_studies",
+    "exam_type": "WAEC",
+    "year": 2022,
+    "question_text": "The first miracle of Jesus recorded in the Bible was at",
+    "options": [
+      {
+        "label": "A",
+        "text": "Bethlehem"
+      },
+      {
+        "label": "B",
+        "text": "Cana"
+      },
+      {
+        "label": "C",
+        "text": "Jericho"
+      },
+      {
+        "label": "D",
+        "text": "Nazareth"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Jesus turned water into wine at Cana in Galilee, which is presented as His first sign. Scripture reference: John 2:1-11.",
+    "difficulty": "easy",
+    "topic": "Miracles"
+  },
+  {
+    "subject": "christian_religious_studies",
+    "exam_type": "JAMB",
+    "year": 2020,
+    "question_text": "Abraham is remembered mainly for his",
+    "options": [
+      {
+        "label": "A",
+        "text": "disobedience"
+      },
+      {
+        "label": "B",
+        "text": "faith and obedience"
+      },
+      {
+        "label": "C",
+        "text": "military title"
+      },
+      {
+        "label": "D",
+        "text": "trade in fish"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Abraham is a major biblical example of faith and obedience to God. Scripture reference: Genesis 12:1-4 and Hebrews 11:8.",
+    "difficulty": "easy",
+    "topic": "Faith and Obedience"
+  },
+  {
+    "subject": "christian_religious_studies",
+    "exam_type": "WAEC",
+    "year": 2017,
+    "question_text": "David became king of",
+    "options": [
+      {
+        "label": "A",
+        "text": "Egypt"
+      },
+      {
+        "label": "B",
+        "text": "Israel"
+      },
+      {
+        "label": "C",
+        "text": "Assyria"
+      },
+      {
+        "label": "D",
+        "text": "Babylon"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "David became king over Israel after Saul. Scripture reference: 2 Samuel 5:1-5.",
+    "difficulty": "easy",
+    "topic": "Leadership"
+  },
+  {
+    "subject": "christian_religious_studies",
+    "exam_type": "JAMB",
+    "year": 2023,
+    "question_text": "The disciples were first called Christians at",
+    "options": [
+      {
+        "label": "A",
+        "text": "Jerusalem"
+      },
+      {
+        "label": "B",
+        "text": "Antioch"
+      },
+      {
+        "label": "C",
+        "text": "Rome"
+      },
+      {
+        "label": "D",
+        "text": "Ephesus"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Believers were first called Christians in Antioch. Scripture reference: Acts 11:25-26.",
+    "difficulty": "medium",
+    "topic": "New Testament"
+  },
+  {
+    "subject": "christian_religious_studies",
+    "exam_type": "WAEC",
+    "year": 2021,
+    "question_text": "The greatest commandment emphasizes",
+    "options": [
+      {
+        "label": "A",
+        "text": "love for God and neighbour"
+      },
+      {
+        "label": "B",
+        "text": "fear of strangers"
+      },
+      {
+        "label": "C",
+        "text": "violent judgment"
+      },
+      {
+        "label": "D",
+        "text": "material pride"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "Jesus taught love for God and love for neighbour as the greatest commandments. Scripture reference: Matthew 22:37-40.",
+    "difficulty": "easy",
+    "topic": "Christian Living"
+  }
+]

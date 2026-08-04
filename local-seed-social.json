@@ -1,0 +1,1010 @@
+[
+  {
+    "subject": "economics",
+    "exam_type": "WAEC",
+    "year": 2020,
+    "question_text": "The desire backed by ability and willingness to buy is called",
+    "options": [
+      {
+        "label": "A",
+        "text": "supply"
+      },
+      {
+        "label": "B",
+        "text": "demand"
+      },
+      {
+        "label": "C",
+        "text": "scarcity"
+      },
+      {
+        "label": "D",
+        "text": "utility"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Demand is desire supported by ability and willingness to pay.",
+    "difficulty": "easy",
+    "topic": "Demand and Supply"
+  },
+  {
+    "subject": "economics",
+    "exam_type": "JAMB",
+    "year": 2021,
+    "question_text": "An increase in price usually leads to an increase in quantity supplied because of the law of",
+    "options": [
+      {
+        "label": "A",
+        "text": "supply"
+      },
+      {
+        "label": "B",
+        "text": "demand"
+      },
+      {
+        "label": "C",
+        "text": "utility"
+      },
+      {
+        "label": "D",
+        "text": "population"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "The law of supply states that quantity supplied rises with price.",
+    "difficulty": "easy",
+    "topic": "Demand and Supply"
+  },
+  {
+    "subject": "economics",
+    "exam_type": "WAEC",
+    "year": 2019,
+    "question_text": "A market with many buyers and sellers dealing in identical goods is",
+    "options": [
+      {
+        "label": "A",
+        "text": "monopoly"
+      },
+      {
+        "label": "B",
+        "text": "oligopoly"
+      },
+      {
+        "label": "C",
+        "text": "perfect competition"
+      },
+      {
+        "label": "D",
+        "text": "monopsony"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "Perfect competition has many buyers and sellers and homogeneous products.",
+    "difficulty": "medium",
+    "topic": "Market Structures"
+  },
+  {
+    "subject": "economics",
+    "exam_type": "JAMB",
+    "year": 2018,
+    "question_text": "Inflation means a persistent",
+    "options": [
+      {
+        "label": "A",
+        "text": "fall in output"
+      },
+      {
+        "label": "B",
+        "text": "rise in general price level"
+      },
+      {
+        "label": "C",
+        "text": "increase in savings only"
+      },
+      {
+        "label": "D",
+        "text": "drop in demand only"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Inflation is a sustained increase in the general price level.",
+    "difficulty": "easy",
+    "topic": "Money and Inflation"
+  },
+  {
+    "subject": "economics",
+    "exam_type": "WAEC",
+    "year": 2022,
+    "question_text": "The reward for labour as a factor of production is",
+    "options": [
+      {
+        "label": "A",
+        "text": "rent"
+      },
+      {
+        "label": "B",
+        "text": "interest"
+      },
+      {
+        "label": "C",
+        "text": "wages"
+      },
+      {
+        "label": "D",
+        "text": "profit"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "Labour earns wages or salaries.",
+    "difficulty": "easy",
+    "topic": "Production"
+  },
+  {
+    "subject": "economics",
+    "exam_type": "JAMB",
+    "year": 2017,
+    "question_text": "National income is best described as the",
+    "options": [
+      {
+        "label": "A",
+        "text": "money in circulation"
+      },
+      {
+        "label": "B",
+        "text": "total value of goods and services produced in a country over a period"
+      },
+      {
+        "label": "C",
+        "text": "income of government workers alone"
+      },
+      {
+        "label": "D",
+        "text": "money kept in banks"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "National income measures total production over time.",
+    "difficulty": "medium",
+    "topic": "National Income"
+  },
+  {
+    "subject": "economics",
+    "exam_type": "WAEC",
+    "year": 2018,
+    "question_text": "A major function of money is to serve as",
+    "options": [
+      {
+        "label": "A",
+        "text": "a weather instrument"
+      },
+      {
+        "label": "B",
+        "text": "a store of value"
+      },
+      {
+        "label": "C",
+        "text": "a type of land"
+      },
+      {
+        "label": "D",
+        "text": "a natural resource"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Money can be saved and used later.",
+    "difficulty": "easy",
+    "topic": "Money and Inflation"
+  },
+  {
+    "subject": "economics",
+    "exam_type": "JAMB",
+    "year": 2023,
+    "question_text": "Tax imposed on imported goods is called",
+    "options": [
+      {
+        "label": "A",
+        "text": "excise duty"
+      },
+      {
+        "label": "B",
+        "text": "tariff"
+      },
+      {
+        "label": "C",
+        "text": "levy"
+      },
+      {
+        "label": "D",
+        "text": "royalty"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "A tariff is a tax placed on imported goods.",
+    "difficulty": "easy",
+    "topic": "International Trade"
+  },
+  {
+    "subject": "economics",
+    "exam_type": "WAEC",
+    "year": 2021,
+    "question_text": "Government spending and taxation are part of",
+    "options": [
+      {
+        "label": "A",
+        "text": "fiscal policy"
+      },
+      {
+        "label": "B",
+        "text": "monetary policy"
+      },
+      {
+        "label": "C",
+        "text": "social policy"
+      },
+      {
+        "label": "D",
+        "text": "trade policy"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "Fiscal policy uses government spending and taxation.",
+    "difficulty": "medium",
+    "topic": "Public Finance"
+  },
+  {
+    "subject": "geography",
+    "exam_type": "WAEC",
+    "year": 2020,
+    "question_text": "The scale of a map shows the relationship between",
+    "options": [
+      {
+        "label": "A",
+        "text": "distance on the map and distance on the ground"
+      },
+      {
+        "label": "B",
+        "text": "height and rainfall"
+      },
+      {
+        "label": "C",
+        "text": "temperature and pressure"
+      },
+      {
+        "label": "D",
+        "text": "slope and soil"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "Map scale compares map distance with actual ground distance.",
+    "difficulty": "easy",
+    "topic": "Map Reading"
+  },
+  {
+    "subject": "geography",
+    "exam_type": "JAMB",
+    "year": 2021,
+    "question_text": "Lines joining places of equal rainfall are called",
+    "options": [
+      {
+        "label": "A",
+        "text": "isobars"
+      },
+      {
+        "label": "B",
+        "text": "isohyets"
+      },
+      {
+        "label": "C",
+        "text": "contours"
+      },
+      {
+        "label": "D",
+        "text": "latitudes"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Isohyets join places with equal rainfall.",
+    "difficulty": "medium",
+    "topic": "Climate"
+  },
+  {
+    "subject": "geography",
+    "exam_type": "WAEC",
+    "year": 2019,
+    "question_text": "A V-shaped valley is mainly formed by",
+    "options": [
+      {
+        "label": "A",
+        "text": "river erosion"
+      },
+      {
+        "label": "B",
+        "text": "wind deposition"
+      },
+      {
+        "label": "C",
+        "text": "marine action"
+      },
+      {
+        "label": "D",
+        "text": "earthquakes"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "Running water cuts downward to form V-shaped valleys.",
+    "difficulty": "easy",
+    "topic": "Landforms"
+  },
+  {
+    "subject": "geography",
+    "exam_type": "JAMB",
+    "year": 2018,
+    "question_text": "The imaginary line dividing the earth into Northern and Southern Hemispheres is the",
+    "options": [
+      {
+        "label": "A",
+        "text": "Tropic of Cancer"
+      },
+      {
+        "label": "B",
+        "text": "Prime Meridian"
+      },
+      {
+        "label": "C",
+        "text": "Equator"
+      },
+      {
+        "label": "D",
+        "text": "Antarctic Circle"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "The Equator divides the earth into Northern and Southern Hemispheres.",
+    "difficulty": "easy",
+    "topic": "Map Reading"
+  },
+  {
+    "subject": "geography",
+    "exam_type": "WAEC",
+    "year": 2022,
+    "question_text": "The instrument used to measure atmospheric pressure is the",
+    "options": [
+      {
+        "label": "A",
+        "text": "thermometer"
+      },
+      {
+        "label": "B",
+        "text": "barometer"
+      },
+      {
+        "label": "C",
+        "text": "rain gauge"
+      },
+      {
+        "label": "D",
+        "text": "wind vane"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "A barometer measures atmospheric pressure.",
+    "difficulty": "easy",
+    "topic": "Climate"
+  },
+  {
+    "subject": "geography",
+    "exam_type": "JAMB",
+    "year": 2020,
+    "question_text": "Dense forest is best associated with",
+    "options": [
+      {
+        "label": "A",
+        "text": "equatorial climate"
+      },
+      {
+        "label": "B",
+        "text": "desert climate"
+      },
+      {
+        "label": "C",
+        "text": "tundra climate"
+      },
+      {
+        "label": "D",
+        "text": "Mediterranean climate"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "Equatorial climate supports dense forest vegetation.",
+    "difficulty": "easy",
+    "topic": "Vegetation"
+  },
+  {
+    "subject": "geography",
+    "exam_type": "WAEC",
+    "year": 2017,
+    "question_text": "Movement of people from rural to urban areas is",
+    "options": [
+      {
+        "label": "A",
+        "text": "urban-rural migration"
+      },
+      {
+        "label": "B",
+        "text": "rural-urban migration"
+      },
+      {
+        "label": "C",
+        "text": "commuting"
+      },
+      {
+        "label": "D",
+        "text": "tourism"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Rural-urban migration is movement from villages to towns and cities.",
+    "difficulty": "easy",
+    "topic": "Population"
+  },
+  {
+    "subject": "geography",
+    "exam_type": "JAMB",
+    "year": 2023,
+    "question_text": "The most suitable transport for bulky goods over long inland distances is",
+    "options": [
+      {
+        "label": "A",
+        "text": "air transport"
+      },
+      {
+        "label": "B",
+        "text": "road transport"
+      },
+      {
+        "label": "C",
+        "text": "rail transport"
+      },
+      {
+        "label": "D",
+        "text": "canoe only"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "Rail transport is efficient for bulky inland goods.",
+    "difficulty": "medium",
+    "topic": "Transport"
+  },
+  {
+    "subject": "geography",
+    "exam_type": "WAEC",
+    "year": 2021,
+    "question_text": "A settlement developing along a road is commonly",
+    "options": [
+      {
+        "label": "A",
+        "text": "linear"
+      },
+      {
+        "label": "B",
+        "text": "dispersed"
+      },
+      {
+        "label": "C",
+        "text": "circular"
+      },
+      {
+        "label": "D",
+        "text": "triangular"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "Linear settlements often develop along roads and rivers.",
+    "difficulty": "medium",
+    "topic": "Settlement"
+  },
+  {
+    "subject": "government",
+    "exam_type": "WAEC",
+    "year": 2020,
+    "question_text": "The body responsible for making laws is the",
+    "options": [
+      {
+        "label": "A",
+        "text": "executive"
+      },
+      {
+        "label": "B",
+        "text": "judiciary"
+      },
+      {
+        "label": "C",
+        "text": "legislature"
+      },
+      {
+        "label": "D",
+        "text": "civil service"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "The legislature is the law-making organ.",
+    "difficulty": "easy",
+    "topic": "Organs of Government"
+  },
+  {
+    "subject": "government",
+    "exam_type": "JAMB",
+    "year": 2021,
+    "question_text": "The rule of law means that",
+    "options": [
+      {
+        "label": "A",
+        "text": "leaders are above the law"
+      },
+      {
+        "label": "B",
+        "text": "the law applies equally to everybody"
+      },
+      {
+        "label": "C",
+        "text": "courts are unnecessary"
+      },
+      {
+        "label": "D",
+        "text": "only lawmakers obey the law"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Rule of law means equality before the law.",
+    "difficulty": "easy",
+    "topic": "Constitutional Principles"
+  },
+  {
+    "subject": "government",
+    "exam_type": "WAEC",
+    "year": 2019,
+    "question_text": "Universal adult suffrage means",
+    "options": [
+      {
+        "label": "A",
+        "text": "only men can vote"
+      },
+      {
+        "label": "B",
+        "text": "all qualified adults can vote"
+      },
+      {
+        "label": "C",
+        "text": "only tax payers can vote"
+      },
+      {
+        "label": "D",
+        "text": "only party members can vote"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Universal adult suffrage gives qualified adults the right to vote.",
+    "difficulty": "easy",
+    "topic": "Democracy"
+  },
+  {
+    "subject": "government",
+    "exam_type": "JAMB",
+    "year": 2018,
+    "question_text": "In many parliamentary systems, the head of state is different from the",
+    "options": [
+      {
+        "label": "A",
+        "text": "head of government"
+      },
+      {
+        "label": "B",
+        "text": "chief justice"
+      },
+      {
+        "label": "C",
+        "text": "speaker only"
+      },
+      {
+        "label": "D",
+        "text": "army commander only"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "Parliamentary systems often separate head of state and head of government.",
+    "difficulty": "medium",
+    "topic": "Systems of Government"
+  },
+  {
+    "subject": "government",
+    "exam_type": "WAEC",
+    "year": 2022,
+    "question_text": "Permanent officials in ministries belong to the",
+    "options": [
+      {
+        "label": "A",
+        "text": "judiciary"
+      },
+      {
+        "label": "B",
+        "text": "civil service"
+      },
+      {
+        "label": "C",
+        "text": "legislature"
+      },
+      {
+        "label": "D",
+        "text": "electoral body"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Civil servants are permanent government officials.",
+    "difficulty": "easy",
+    "topic": "Public Administration"
+  },
+  {
+    "subject": "government",
+    "exam_type": "JAMB",
+    "year": 2020,
+    "question_text": "A constitution that cannot be changed easily is",
+    "options": [
+      {
+        "label": "A",
+        "text": "written"
+      },
+      {
+        "label": "B",
+        "text": "flexible"
+      },
+      {
+        "label": "C",
+        "text": "rigid"
+      },
+      {
+        "label": "D",
+        "text": "federal"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "A rigid constitution requires special amendment procedures.",
+    "difficulty": "easy",
+    "topic": "Constitutional Principles"
+  },
+  {
+    "subject": "government",
+    "exam_type": "WAEC",
+    "year": 2017,
+    "question_text": "Political parties are formed mainly to",
+    "options": [
+      {
+        "label": "A",
+        "text": "organize sports"
+      },
+      {
+        "label": "B",
+        "text": "capture political power"
+      },
+      {
+        "label": "C",
+        "text": "run schools"
+      },
+      {
+        "label": "D",
+        "text": "replace courts"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Political parties contest elections to gain power.",
+    "difficulty": "easy",
+    "topic": "Political Parties"
+  },
+  {
+    "subject": "government",
+    "exam_type": "JAMB",
+    "year": 2023,
+    "question_text": "The organ that interprets the constitution is the",
+    "options": [
+      {
+        "label": "A",
+        "text": "judiciary"
+      },
+      {
+        "label": "B",
+        "text": "cabinet"
+      },
+      {
+        "label": "C",
+        "text": "electoral commission"
+      },
+      {
+        "label": "D",
+        "text": "party secretariat"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "The judiciary interprets the constitution and laws.",
+    "difficulty": "easy",
+    "topic": "Organs of Government"
+  },
+  {
+    "subject": "government",
+    "exam_type": "WAEC",
+    "year": 2021,
+    "question_text": "A country with one central authority operates a",
+    "options": [
+      {
+        "label": "A",
+        "text": "confederal system"
+      },
+      {
+        "label": "B",
+        "text": "federal system"
+      },
+      {
+        "label": "C",
+        "text": "unitary system"
+      },
+      {
+        "label": "D",
+        "text": "parliamentary system"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "Unitary systems concentrate power at the center.",
+    "difficulty": "easy",
+    "topic": "Systems of Government"
+  },
+  {
+    "subject": "civic_education",
+    "exam_type": "WAEC",
+    "year": 2020,
+    "question_text": "One major duty of a responsible citizen is to",
+    "options": [
+      {
+        "label": "A",
+        "text": "destroy public property"
+      },
+      {
+        "label": "B",
+        "text": "obey the law"
+      },
+      {
+        "label": "C",
+        "text": "avoid all taxes"
+      },
+      {
+        "label": "D",
+        "text": "refuse voting always"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Responsible citizens obey lawful authority.",
+    "difficulty": "easy",
+    "topic": "Citizenship"
+  },
+  {
+    "subject": "civic_education",
+    "exam_type": "JAMB",
+    "year": 2021,
+    "question_text": "The right to express one's opinion freely is a",
+    "options": [
+      {
+        "label": "A",
+        "text": "civic punishment"
+      },
+      {
+        "label": "B",
+        "text": "human right"
+      },
+      {
+        "label": "C",
+        "text": "military order"
+      },
+      {
+        "label": "D",
+        "text": "traditional law only"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Freedom of expression is a human right.",
+    "difficulty": "easy",
+    "topic": "Human Rights"
+  },
+  {
+    "subject": "civic_education",
+    "exam_type": "WAEC",
+    "year": 2022,
+    "question_text": "Democracy is best described as government",
+    "options": [
+      {
+        "label": "A",
+        "text": "by the military"
+      },
+      {
+        "label": "B",
+        "text": "by elected representatives or the people"
+      },
+      {
+        "label": "C",
+        "text": "without laws"
+      },
+      {
+        "label": "D",
+        "text": "by one family"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Democracy is government by the people directly or through representatives.",
+    "difficulty": "easy",
+    "topic": "Democracy"
+  },
+  {
+    "subject": "civic_education",
+    "exam_type": "JAMB",
+    "year": 2019,
+    "question_text": "The rule of law promotes",
+    "options": [
+      {
+        "label": "A",
+        "text": "arbitrariness"
+      },
+      {
+        "label": "B",
+        "text": "equality before the law"
+      },
+      {
+        "label": "C",
+        "text": "lawlessness"
+      },
+      {
+        "label": "D",
+        "text": "dictatorship only"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Rule of law ensures fairness and equality before the law.",
+    "difficulty": "easy",
+    "topic": "Rule of Law"
+  },
+  {
+    "subject": "civic_education",
+    "exam_type": "WAEC",
+    "year": 2018,
+    "question_text": "National values include all except",
+    "options": [
+      {
+        "label": "A",
+        "text": "honesty"
+      },
+      {
+        "label": "B",
+        "text": "discipline"
+      },
+      {
+        "label": "C",
+        "text": "corruption"
+      },
+      {
+        "label": "D",
+        "text": "cooperation"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "Corruption is not a national value.",
+    "difficulty": "easy",
+    "topic": "National Values"
+  },
+  {
+    "subject": "civic_education",
+    "exam_type": "JAMB",
+    "year": 2020,
+    "question_text": "Public service refers to",
+    "options": [
+      {
+        "label": "A",
+        "text": "private businesses only"
+      },
+      {
+        "label": "B",
+        "text": "services provided by government to citizens"
+      },
+      {
+        "label": "C",
+        "text": "family duties only"
+      },
+      {
+        "label": "D",
+        "text": "religious rituals only"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Public service is service provided by government for public benefit.",
+    "difficulty": "easy",
+    "topic": "Public Service"
+  },
+  {
+    "subject": "civic_education",
+    "exam_type": "WAEC",
+    "year": 2021,
+    "question_text": "One purpose of traffic regulations is to",
+    "options": [
+      {
+        "label": "A",
+        "text": "cause confusion"
+      },
+      {
+        "label": "B",
+        "text": "promote road safety"
+      },
+      {
+        "label": "C",
+        "text": "stop all movement"
+      },
+      {
+        "label": "D",
+        "text": "punish only drivers"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Traffic regulations help keep road users safe.",
+    "difficulty": "easy",
+    "topic": "Traffic Regulations"
+  },
+  {
+    "subject": "civic_education",
+    "exam_type": "JAMB",
+    "year": 2023,
+    "question_text": "Voting during elections is an example of",
+    "options": [
+      {
+        "label": "A",
+        "text": "civic responsibility"
+      },
+      {
+        "label": "B",
+        "text": "private entertainment"
+      },
+      {
+        "label": "C",
+        "text": "judicial punishment"
+      },
+      {
+        "label": "D",
+        "text": "military service only"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "Voting is a key civic responsibility.",
+    "difficulty": "easy",
+    "topic": "Democracy"
+  },
+  {
+    "subject": "civic_education",
+    "exam_type": "WAEC",
+    "year": 2017,
+    "question_text": "Parents are expected to provide guidance and care under",
+    "options": [
+      {
+        "label": "A",
+        "text": "responsible parenthood"
+      },
+      {
+        "label": "B",
+        "text": "federal character"
+      },
+      {
+        "label": "C",
+        "text": "judicial review"
+      },
+      {
+        "label": "D",
+        "text": "legislative duty"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "Responsible parenthood involves proper care and guidance of children.",
+    "difficulty": "easy",
+    "topic": "Responsible Parenthood"
+  }
+]

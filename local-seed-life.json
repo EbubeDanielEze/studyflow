@@ -1,0 +1,758 @@
+[
+  {
+    "subject": "biology",
+    "exam_type": "WAEC",
+    "year": 2020,
+    "question_text": "The organelle known as the powerhouse of the cell is the",
+    "options": [
+      {
+        "label": "A",
+        "text": "ribosome"
+      },
+      {
+        "label": "B",
+        "text": "mitochondrion"
+      },
+      {
+        "label": "C",
+        "text": "vacuole"
+      },
+      {
+        "label": "D",
+        "text": "nucleus"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "The mitochondrion releases energy for cellular activities.",
+    "difficulty": "easy",
+    "topic": "Cell Biology"
+  },
+  {
+    "subject": "biology",
+    "exam_type": "JAMB",
+    "year": 2021,
+    "question_text": "Photosynthesis takes place mainly in the",
+    "options": [
+      {
+        "label": "A",
+        "text": "chloroplast"
+      },
+      {
+        "label": "B",
+        "text": "nucleus"
+      },
+      {
+        "label": "C",
+        "text": "mitochondrion"
+      },
+      {
+        "label": "D",
+        "text": "ribosome"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "Chloroplasts are the sites of photosynthesis.",
+    "difficulty": "easy",
+    "topic": "Nutrition"
+  },
+  {
+    "subject": "biology",
+    "exam_type": "WAEC",
+    "year": 2021,
+    "question_text": "Movement of water through a semi-permeable membrane is",
+    "options": [
+      {
+        "label": "A",
+        "text": "diffusion"
+      },
+      {
+        "label": "B",
+        "text": "osmosis"
+      },
+      {
+        "label": "C",
+        "text": "translocation"
+      },
+      {
+        "label": "D",
+        "text": "respiration"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Osmosis is movement of water molecules through a semi-permeable membrane.",
+    "difficulty": "medium",
+    "topic": "Transport Systems"
+  },
+  {
+    "subject": "biology",
+    "exam_type": "JAMB",
+    "year": 2019,
+    "question_text": "Loss of water vapour from leaves is called",
+    "options": [
+      {
+        "label": "A",
+        "text": "respiration"
+      },
+      {
+        "label": "B",
+        "text": "germination"
+      },
+      {
+        "label": "C",
+        "text": "transpiration"
+      },
+      {
+        "label": "D",
+        "text": "nutrition"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "Transpiration is the loss of water vapour from plants.",
+    "difficulty": "easy",
+    "topic": "Transport Systems"
+  },
+  {
+    "subject": "biology",
+    "exam_type": "WAEC",
+    "year": 2022,
+    "question_text": "Heredity is studied under",
+    "options": [
+      {
+        "label": "A",
+        "text": "ecology"
+      },
+      {
+        "label": "B",
+        "text": "genetics"
+      },
+      {
+        "label": "C",
+        "text": "taxonomy"
+      },
+      {
+        "label": "D",
+        "text": "physiology"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Genetics deals with heredity and variation.",
+    "difficulty": "easy",
+    "topic": "Genetics"
+  },
+  {
+    "subject": "biology",
+    "exam_type": "JAMB",
+    "year": 2020,
+    "question_text": "Study of organisms in relation to their environment is",
+    "options": [
+      {
+        "label": "A",
+        "text": "ecology"
+      },
+      {
+        "label": "B",
+        "text": "anatomy"
+      },
+      {
+        "label": "C",
+        "text": "cytology"
+      },
+      {
+        "label": "D",
+        "text": "histology"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "Ecology studies organisms and their environments.",
+    "difficulty": "easy",
+    "topic": "Ecology"
+  },
+  {
+    "subject": "biology",
+    "exam_type": "WAEC",
+    "year": 2018,
+    "question_text": "The male organ of a flower is the",
+    "options": [
+      {
+        "label": "A",
+        "text": "ovary"
+      },
+      {
+        "label": "B",
+        "text": "stigma"
+      },
+      {
+        "label": "C",
+        "text": "stamen"
+      },
+      {
+        "label": "D",
+        "text": "style"
+      }
+    ],
+    "correct_answer": "C",
+    "explanation": "The stamen is the male reproductive organ in flowering plants.",
+    "difficulty": "easy",
+    "topic": "Reproduction"
+  },
+  {
+    "subject": "biology",
+    "exam_type": "JAMB",
+    "year": 2023,
+    "question_text": "Spines help desert plants mainly to",
+    "options": [
+      {
+        "label": "A",
+        "text": "increase water loss"
+      },
+      {
+        "label": "B",
+        "text": "reduce water loss"
+      },
+      {
+        "label": "C",
+        "text": "increase flowering"
+      },
+      {
+        "label": "D",
+        "text": "absorb insects"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Spines reduce surface area and conserve water.",
+    "difficulty": "medium",
+    "topic": "Ecology"
+  },
+  {
+    "subject": "biology",
+    "exam_type": "WAEC",
+    "year": 2019,
+    "question_text": "The basic unit of classification is",
+    "options": [
+      {
+        "label": "A",
+        "text": "phylum"
+      },
+      {
+        "label": "B",
+        "text": "species"
+      },
+      {
+        "label": "C",
+        "text": "class"
+      },
+      {
+        "label": "D",
+        "text": "kingdom"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Species is the basic unit of classification.",
+    "difficulty": "easy",
+    "topic": "Classification"
+  },
+  {
+    "subject": "agricultural_science",
+    "exam_type": "WAEC",
+    "year": 2020,
+    "question_text": "The branch of agriculture dealing with farm animals is",
+    "options": [
+      {
+        "label": "A",
+        "text": "horticulture"
+      },
+      {
+        "label": "B",
+        "text": "animal husbandry"
+      },
+      {
+        "label": "C",
+        "text": "fishery"
+      },
+      {
+        "label": "D",
+        "text": "forestry"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Animal husbandry concerns breeding and care of farm animals.",
+    "difficulty": "easy",
+    "topic": "Livestock Management"
+  },
+  {
+    "subject": "agricultural_science",
+    "exam_type": "JAMB",
+    "year": 2021,
+    "question_text": "A record of farm cash transactions is the",
+    "options": [
+      {
+        "label": "A",
+        "text": "cash book"
+      },
+      {
+        "label": "B",
+        "text": "farm map"
+      },
+      {
+        "label": "C",
+        "text": "soil chart"
+      },
+      {
+        "label": "D",
+        "text": "voucher book"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "The cash book records money received and spent on the farm.",
+    "difficulty": "easy",
+    "topic": "Agricultural Economics"
+  },
+  {
+    "subject": "agricultural_science",
+    "exam_type": "WAEC",
+    "year": 2021,
+    "question_text": "Soil erosion can be reduced by",
+    "options": [
+      {
+        "label": "A",
+        "text": "overgrazing"
+      },
+      {
+        "label": "B",
+        "text": "cover cropping"
+      },
+      {
+        "label": "C",
+        "text": "bush burning"
+      },
+      {
+        "label": "D",
+        "text": "continuous cropping"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Cover crops protect the soil surface.",
+    "difficulty": "easy",
+    "topic": "Soil Science"
+  },
+  {
+    "subject": "agricultural_science",
+    "exam_type": "JAMB",
+    "year": 2019,
+    "question_text": "The implement used for weeding is the",
+    "options": [
+      {
+        "label": "A",
+        "text": "hoe"
+      },
+      {
+        "label": "B",
+        "text": "secateurs"
+      },
+      {
+        "label": "C",
+        "text": "watering can"
+      },
+      {
+        "label": "D",
+        "text": "spade only"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "A hoe is commonly used for weeding.",
+    "difficulty": "easy",
+    "topic": "Farm Tools"
+  },
+  {
+    "subject": "agricultural_science",
+    "exam_type": "WAEC",
+    "year": 2022,
+    "question_text": "A disease-causing organism in crops is a",
+    "options": [
+      {
+        "label": "A",
+        "text": "pathogen"
+      },
+      {
+        "label": "B",
+        "text": "fertilizer"
+      },
+      {
+        "label": "C",
+        "text": "harrow"
+      },
+      {
+        "label": "D",
+        "text": "seedling"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "A pathogen causes disease.",
+    "difficulty": "medium",
+    "topic": "Pests and Diseases"
+  },
+  {
+    "subject": "agricultural_science",
+    "exam_type": "JAMB",
+    "year": 2018,
+    "question_text": "Mulching helps to",
+    "options": [
+      {
+        "label": "A",
+        "text": "increase erosion"
+      },
+      {
+        "label": "B",
+        "text": "conserve soil moisture"
+      },
+      {
+        "label": "C",
+        "text": "burn crops"
+      },
+      {
+        "label": "D",
+        "text": "increase salinity"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Mulching reduces evaporation from soil.",
+    "difficulty": "easy",
+    "topic": "Crop Production"
+  },
+  {
+    "subject": "agricultural_science",
+    "exam_type": "WAEC",
+    "year": 2019,
+    "question_text": "Cultivation of fruits and vegetables is",
+    "options": [
+      {
+        "label": "A",
+        "text": "horticulture"
+      },
+      {
+        "label": "B",
+        "text": "apiculture"
+      },
+      {
+        "label": "C",
+        "text": "sericulture"
+      },
+      {
+        "label": "D",
+        "text": "pisciculture"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "Horticulture covers fruits and vegetables.",
+    "difficulty": "easy",
+    "topic": "Crop Production"
+  },
+  {
+    "subject": "agricultural_science",
+    "exam_type": "JAMB",
+    "year": 2023,
+    "question_text": "Cross-breeding is used to",
+    "options": [
+      {
+        "label": "A",
+        "text": "reduce all traits"
+      },
+      {
+        "label": "B",
+        "text": "improve desirable traits"
+      },
+      {
+        "label": "C",
+        "text": "stop feeding"
+      },
+      {
+        "label": "D",
+        "text": "increase pests"
+      }
+    ],
+    "correct_answer": "B",
+    "explanation": "Cross-breeding combines desirable qualities.",
+    "difficulty": "medium",
+    "topic": "Livestock Management"
+  },
+  {
+    "subject": "agricultural_science",
+    "exam_type": "WAEC",
+    "year": 2017,
+    "question_text": "Leguminous crops improve soil by",
+    "options": [
+      {
+        "label": "A",
+        "text": "increasing nitrogen"
+      },
+      {
+        "label": "B",
+        "text": "removing water"
+      },
+      {
+        "label": "C",
+        "text": "increasing erosion"
+      },
+      {
+        "label": "D",
+        "text": "raising acidity only"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "Legumes fix nitrogen in the soil.",
+    "difficulty": "easy",
+    "topic": "Soil Science"
+  },
+  {
+    "subject": "igbo",
+    "exam_type": "WAEC",
+    "year": 2020,
+    "question_text": "Asusu bu",
+    "options": [
+      {
+        "label": "A",
+        "text": "uzo esi ekwurita okwu"
+      },
+      {
+        "label": "B",
+        "text": "nri e ji eme emume"
+      },
+      {
+        "label": "C",
+        "text": "ihe eji agba egwu"
+      },
+      {
+        "label": "D",
+        "text": "ugbo ego"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "Asusu bu uzo mmadu si ekwurita okwu.",
+    "difficulty": "easy",
+    "topic": "Asusu Igbo"
+  },
+  {
+    "subject": "igbo",
+    "exam_type": "JAMB",
+    "year": 2021,
+    "question_text": "Ilu bu",
+    "options": [
+      {
+        "label": "A",
+        "text": "okwu amamihe"
+      },
+      {
+        "label": "B",
+        "text": "akwukwo ego"
+      },
+      {
+        "label": "C",
+        "text": "aha osisi"
+      },
+      {
+        "label": "D",
+        "text": "egwu mmiri"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "Ilu bu okwu amamihe eji akuziri.",
+    "difficulty": "easy",
+    "topic": "Ilu"
+  },
+  {
+    "subject": "igbo",
+    "exam_type": "WAEC",
+    "year": 2019,
+    "question_text": "Omenala putara",
+    "options": [
+      {
+        "label": "A",
+        "text": "usoro ndu obodo"
+      },
+      {
+        "label": "B",
+        "text": "mgbako"
+      },
+      {
+        "label": "C",
+        "text": "ugbo mmiri"
+      },
+      {
+        "label": "D",
+        "text": "akwukwo ulo"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "Omenala bu usoro ndu na omume obodo.",
+    "difficulty": "easy",
+    "topic": "Omenala"
+  },
+  {
+    "subject": "igbo",
+    "exam_type": "JAMB",
+    "year": 2018,
+    "question_text": "Agumagu na-elekwasi anya na",
+    "options": [
+      {
+        "label": "A",
+        "text": "akwukwo edemede"
+      },
+      {
+        "label": "B",
+        "text": "ugbo ala"
+      },
+      {
+        "label": "C",
+        "text": "ego ulo ahia"
+      },
+      {
+        "label": "D",
+        "text": "ogwu osisi"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "Agumagu bu omumu banyere akwukwo na nka okwu.",
+    "difficulty": "medium",
+    "topic": "Agumagu"
+  },
+  {
+    "subject": "igbo",
+    "exam_type": "WAEC",
+    "year": 2022,
+    "question_text": "Akuko ife bu",
+    "options": [
+      {
+        "label": "A",
+        "text": "akuko omenala"
+      },
+      {
+        "label": "B",
+        "text": "usoro mgbako"
+      },
+      {
+        "label": "C",
+        "text": "akwukwo ego"
+      },
+      {
+        "label": "D",
+        "text": "nri emume"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "Akuko ife na-abukarị akuko e ji akuziri.",
+    "difficulty": "easy",
+    "topic": "Akuko Ife"
+  },
+  {
+    "subject": "igbo",
+    "exam_type": "JAMB",
+    "year": 2020,
+    "question_text": "Nkaasusu bu",
+    "options": [
+      {
+        "label": "A",
+        "text": "iji okwu nma"
+      },
+      {
+        "label": "B",
+        "text": "igwu egwu"
+      },
+      {
+        "label": "C",
+        "text": "ire ji"
+      },
+      {
+        "label": "D",
+        "text": "oru ugbo"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "Nkaasusu bu iji okwu nke oma n'uzo mara mma.",
+    "difficulty": "medium",
+    "topic": "Nkaasusu"
+  },
+  {
+    "subject": "igbo",
+    "exam_type": "WAEC",
+    "year": 2017,
+    "question_text": "Ndiiche bu",
+    "options": [
+      {
+        "label": "A",
+        "text": "ndi okenye obodo"
+      },
+      {
+        "label": "B",
+        "text": "udi nri"
+      },
+      {
+        "label": "C",
+        "text": "aha mmiri"
+      },
+      {
+        "label": "D",
+        "text": "ulo ahia"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "Ndiiche na-ezo aka na ndi okenye ma obu ndi isi obodo.",
+    "difficulty": "easy",
+    "topic": "Ndiiche"
+  },
+  {
+    "subject": "igbo",
+    "exam_type": "JAMB",
+    "year": 2023,
+    "question_text": "Ihe kacha enyere nghota aka bu",
+    "options": [
+      {
+        "label": "A",
+        "text": "iguta nke oma"
+      },
+      {
+        "label": "B",
+        "text": "ileghara anya"
+      },
+      {
+        "label": "C",
+        "text": "ihichapu aziza"
+      },
+      {
+        "label": "D",
+        "text": "ikwu okwu n'enweghi isi"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "Iguta ederede nke oma na-enyere nghota aka.",
+    "difficulty": "easy",
+    "topic": "Nghota"
+  },
+  {
+    "subject": "igbo",
+    "exam_type": "WAEC",
+    "year": 2021,
+    "question_text": "Asusu Igbo bu otu n'ime",
+    "options": [
+      {
+        "label": "A",
+        "text": "asusu ndi isi na Naijiria"
+      },
+      {
+        "label": "B",
+        "text": "osisi ugbo"
+      },
+      {
+        "label": "C",
+        "text": "usoro mgbako"
+      },
+      {
+        "label": "D",
+        "text": "ulo ahia"
+      }
+    ],
+    "correct_answer": "A",
+    "explanation": "Igbo bu otu n'ime asusu ndi isi na Naijiria.",
+    "difficulty": "easy",
+    "topic": "Asusu Igbo"
+  }
+]

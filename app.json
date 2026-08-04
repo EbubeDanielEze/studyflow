@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "StudyFlow by ZeeFlow",
+    "slug": "studyflow-by-zeeflow",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "studyflow-by-zeeflow",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.zeeflow.studyflow",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/images/favicon.png",
+      "name": "StudyFlow by ZeeFlow",
+      "shortName": "StudyFlow"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-web-browser",
+      "expo-notifications"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "da0165ed-262a-437a-a1f6-26fc3af6774e"
+      }
+    },
+    "android": {
+      "package": "com.zeeflow.studyflow"
+    }
+  }
+}

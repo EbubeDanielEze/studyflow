@@ -1,0 +1,115 @@
+[
+  {
+    "subject": "mathematics",
+    "topic": "Algebra",
+    "prompt": "What is the general form of a linear equation in one variable?",
+    "answer": "A linear equation in one variable can be written as ax + b = 0, where a is not zero.",
+    "hint": "Think of the simplest first-degree form.",
+    "difficulty": "easy"
+  },
+  {
+    "subject": "mathematics",
+    "topic": "Percentages",
+    "prompt": "How do you convert a percentage to a fraction?",
+    "answer": "Write the percentage over 100 and simplify. For example, 25% = 25/100 = 1/4.",
+    "hint": "Percent means per hundred.",
+    "difficulty": "easy"
+  },
+  {
+    "subject": "physics",
+    "topic": "Motion",
+    "prompt": "State the formula for acceleration.",
+    "answer": "Acceleration equals change in velocity divided by time taken: a = (v - u) / t.",
+    "hint": "It uses initial velocity, final velocity, and time.",
+    "difficulty": "easy"
+  },
+  {
+    "subject": "physics",
+    "topic": "Electricity",
+    "prompt": "What does Ohm's law state?",
+    "answer": "Ohm's law states that voltage is directly proportional to current when temperature is constant, so V = IR.",
+    "hint": "It links V, I, and R.",
+    "difficulty": "medium"
+  },
+  {
+    "subject": "chemistry",
+    "topic": "Atomic Structure",
+    "prompt": "What is atomic number?",
+    "answer": "Atomic number is the number of protons in the nucleus of an atom.",
+    "hint": "It tells you the identity of the element.",
+    "difficulty": "easy"
+  },
+  {
+    "subject": "chemistry",
+    "topic": "Acids and Bases",
+    "prompt": "What is formed when an acid reacts with a base?",
+    "answer": "Neutralization produces salt and water.",
+    "hint": "It is the standard neutralization result.",
+    "difficulty": "easy"
+  },
+  {
+    "subject": "english",
+    "topic": "Grammar",
+    "prompt": "What is an adjective?",
+    "answer": "An adjective is a word that describes or modifies a noun or pronoun.",
+    "hint": "It adds detail to naming words.",
+    "difficulty": "easy"
+  },
+  {
+    "subject": "english",
+    "topic": "Figures of Speech",
+    "prompt": "What is an idiom?",
+    "answer": "An idiom is a fixed expression whose meaning is different from the literal meanings of its individual words.",
+    "hint": "Its meaning cannot be understood word for word.",
+    "difficulty": "medium"
+  }
+,
+  {
+    "subject": "biology",
+    "topic": "Cell Biology",
+    "prompt": "What is the function of the nucleus?",
+    "answer": "The nucleus controls cell activities and contains genetic material.",
+    "hint": "It acts like the control center of the cell.",
+    "difficulty": "easy"
+  },
+  {
+    "subject": "economics",
+    "topic": "Demand",
+    "prompt": "What happens to quantity demanded when price rises, all else equal?",
+    "answer": "Quantity demanded falls, according to the law of demand.",
+    "hint": "Think inverse relationship.",
+    "difficulty": "easy"
+  },
+  {
+    "subject": "government",
+    "topic": "Constitutional Principles",
+    "prompt": "Name the three organs of government.",
+    "answer": "Legislature, executive, and judiciary.",
+    "hint": "They make, execute, and interpret laws.",
+    "difficulty": "easy"
+  },
+  {
+    "subject": "accounting",
+    "topic": "Accounting Basics",
+    "prompt": "State the accounting equation.",
+    "answer": "Assets = Liabilities + Capital.",
+    "hint": "It links what a business owns to claims against it.",
+    "difficulty": "easy"
+  },
+  {
+    "subject": "igbo",
+    "topic": "Nghota",
+    "prompt": "Kedu ihe bu nghota?",
+    "answer": "Nghota bu ikike ighota ihe e guru ma obu ihe e kwuru nke oma.",
+    "hint": "Chee maka ighota ozi nke ederede ma obu okwu.",
+    "difficulty": "easy"
+  },
+  {
+    "subject": "civic_education",
+    "topic": "Citizenship",
+    "prompt": "What is citizenship?",
+    "answer": "Citizenship is the legal status that connects a person to a state and gives rights, duties, and responsibilities.",
+    "hint": "Think of membership in a state with rights and obligations.",
+    "difficulty": "easy"
+  }
+]
