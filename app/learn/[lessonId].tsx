@@ -7,6 +7,7 @@ import {
   View,
   useColorScheme,
   useWindowDimensions,
+  Animated,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
 } from 'react-native';
@@ -49,10 +50,11 @@ import {
   DSBadge,
   DSButton,
   DSCard,
+  DSEmptyState,
   DSIconButton,
-  DSProgressBar,
   DSSegmentedControl,
   DSSheet,
+  DSSkeleton,
   FadeInView,
   getDSTheme,
   layout as dsLayout,
@@ -102,6 +104,7 @@ export default function LessonDetailScreen() {
   const isDesktop = width >= BREAKPOINTS.DESKTOP;
 
   const [lesson, setLesson] = useState<Lesson | null>(null);
+  const [loading, setLoading] = useState(true);
   const [preferences, setPreferences] = useState<AppPreferences | null>(null);
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [topicQuestionCount, setTopicQuestionCount] = useState(0);
@@ -112,53 +115,68 @@ export default function LessonDetailScreen() {
   const [activeTab, setActiveTab] = useState<LessonTab>('learn');
   const [tutorOpen, setTutorOpen] = useState(false);
   const [calcOpen, setCalcOpen] = useState(false);
-  const [readProgress, setReadProgress] = useState(0);
+  const [nearTop, setNearTop] = useState(true);
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
 
   const scrollRef = useRef<ScrollView>(null);
   const sectionOffsets = useRef<Record<string, number>>({});
   const sectionsHostY = useRef(0);
   const progressRef = useRef(0);
+  /** Drives the header progress bar directly — no re-render per scroll frame. */
+  const headerProgressAnim = useRef(new Animated.Value(0)).current;
   const recordedPercentRef = useRef(-1);
   const maxScrollRef = useRef(1);
+  const nearTopRef = useRef(true);
   const activeSectionRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (!lessonId) return;
+    let cancelled = false;
+    setLoading(true);
 
     void (async () => {
-      const [prefs, lessonData, progress] = await Promise.all([
-        getAppPreferences(),
-        getLessonById(lessonId),
-        getLessonProgress(lessonId),
-      ]);
-      setPreferences(prefs);
-      setLesson(lessonData);
-      setProgressRecord(progress);
-      setIsBookmarked(Boolean(lessonData && (prefs.bookmarked_lesson_ids ?? []).includes(lessonData.id)));
+      try {
+        const [prefs, lessonData, progress] = await Promise.all([
+          getAppPreferences(),
+          getLessonById(lessonId),
+          getLessonProgress(lessonId),
+        ]);
+        if (cancelled) return;
+        setPreferences(prefs);
+        setLesson(lessonData);
+        setProgressRecord(progress);
+        setIsBookmarked(Boolean(lessonData && (prefs.bookmarked_lesson_ids ?? []).includes(lessonData.id)));
 
-      if (!lessonData) {
-        setTopicLessons([]);
-        setTopicQuestionCount(0);
-        return;
+        if (!lessonData) {
+          setTopicLessons([]);
+          setTopicQuestionCount(0);
+          return;
+        }
+
+        const [allSubjectLessons, topicQuestions, overview, sessions] = await Promise.all([
+          getLessons(lessonData.subject),
+          getCustomPracticeQuestions([lessonData.subject], [lessonData.topic], 'ALL', 50),
+          getAdaptiveOverview(),
+          getRecentCompletedSessions(12),
+        ]);
+        if (cancelled) return;
+
+        setTopicLessons(
+          allSubjectLessons
+            .filter((item) => item.topic === lessonData.topic)
+            .sort((a, b) => a.title.localeCompare(b.title)),
+        );
+        setTopicQuestionCount(topicQuestions.length);
+        setAdaptiveOverview(overview);
+        setRecentSessions(sessions);
+      } finally {
+        if (!cancelled) setLoading(false);
       }
-
-      const [allSubjectLessons, topicQuestions, overview, sessions] = await Promise.all([
-        getLessons(lessonData.subject),
-        getCustomPracticeQuestions([lessonData.subject], [lessonData.topic], 'ALL', 50),
-        getAdaptiveOverview(),
-        getRecentCompletedSessions(12),
-      ]);
-
-      setTopicLessons(
-        allSubjectLessons
-          .filter((item) => item.topic === lessonData.topic)
-          .sort((a, b) => a.title.localeCompare(b.title)),
-      );
-      setTopicQuestionCount(topicQuestions.length);
-      setAdaptiveOverview(overview);
-      setRecentSessions(sessions);
     })();
+
+    return () => {
+      cancelled = true;
+    };
   }, [lessonId]);
 
   const resolvedTheme =
@@ -238,9 +256,18 @@ export default function LessonDetailScreen() {
       const max = Math.max(1, contentSize.height - layoutMeasurement.height);
       maxScrollRef.current = max;
       const progress = Math.min(1, Math.max(0, contentOffset.y / max));
-      if (Math.abs(progress - progressRef.current) > 0.004) {
+
+      // Drive the progress bar imperatively — no state churn per frame.
+      if (Math.abs(progress - progressRef.current) > 0.002) {
         progressRef.current = progress;
-        setReadProgress(progress);
+        headerProgressAnim.setValue(progress);
+      }
+
+      // Only re-render when the "back at the top" boundary actually flips.
+      const isNearTop = progress < 0.04;
+      if (isNearTop !== nearTopRef.current) {
+        nearTopRef.current = isNearTop;
+        setNearTop(isNearTop);
       }
 
       const percent = Math.round(progress * 100);
@@ -263,7 +290,7 @@ export default function LessonDetailScreen() {
         setActiveSectionId(current);
       }
     },
-    [lessonId],
+    [headerProgressAnim, lessonId],
   );
 
   const jumpToSection = useCallback((id: string) => {
@@ -291,12 +318,41 @@ export default function LessonDetailScreen() {
     setProgressRecord(record);
   }, [lessonId]);
 
-  if (!lesson || !structuredContent) {
+  /* Reference loading pattern: skeleton placeholders while content resolves,
+     honest empty state only after loading has settled. */
+  if (loading) {
     return (
       <SafeAreaView style={[styles.safe, { backgroundColor: theme.screen }]}>
+        <View style={[styles.topBar, { backgroundColor: theme.shell, borderBottomColor: theme.border }]}>
+          <View style={styles.topBarInner}>
+            <DSSkeleton theme={theme} width={40} height={40} borderRadius={14} />
+            <DSSkeleton theme={theme} width="46%" height={22} borderRadius={9} />
+            <DSSkeleton theme={theme} width={88} height={40} borderRadius={14} />
+          </View>
+        </View>
+        <View style={[styles.content, { paddingTop: 14 }, isTabletUp && styles.contentTablet]}>
+          <DSSkeleton theme={theme} height={188} borderRadius={24} />
+          <DSSkeleton theme={theme} height={64} borderRadius={20} />
+          <DSSkeleton theme={theme} height={52} borderRadius={18} />
+          <DSSkeleton theme={theme} height={150} borderRadius={20} />
+          <DSSkeleton theme={theme} height={150} borderRadius={20} />
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  if (!lesson || !structuredContent) {
+    return (
+      <SafeAreaView style={[styles.safe, { backgroundColor: theme.screen }]} edges={['top', 'left', 'right']}>
         <View style={styles.emptyWrap}>
-          <Text style={[styles.emptyTitle, { color: theme.text }]}>Lesson unavailable</Text>
-          <DSButton theme={theme} label="Back" onPress={() => router.back()} style={{ alignSelf: 'center' }} />
+          <DSEmptyState
+            theme={theme}
+            icon={BookOpen}
+            title="Lesson unavailable"
+            message="This lesson could not be found on this device. It may have been removed or archived."
+            actionLabel="Back to lessons"
+            onAction={() => router.back()}
+          />
         </View>
       </SafeAreaView>
     );
@@ -390,7 +446,7 @@ export default function LessonDetailScreen() {
     !progressRecord.completed &&
     progressRecord.read_percent >= 5 &&
     progressRecord.read_percent < 99 &&
-    readProgress < 0.04;
+    nearTop;
 
   /* ------------------------------------------------------------------ */
   /*  Layout blocks                                                      */
@@ -794,7 +850,15 @@ export default function LessonDetailScreen() {
           </TouchableOpacity>
         </View>
       </View>
-      <DSProgressBar theme={theme} progress={readProgress} height={2.5} trackColor={theme.border} />
+      <View style={styles.headerProgressTrack} accessibilityElementsHidden importantForAccessibility="no">
+        <Animated.View
+          style={{
+            height: '100%',
+            backgroundColor: theme.accent,
+            width: headerProgressAnim.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] }),
+          }}
+        />
+      </View>
     </View>
   );
 
@@ -938,6 +1002,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 8,
     alignItems: 'center',
+  },
+  headerProgressTrack: {
+    height: 2.5,
+    width: '100%',
   },
   iconBtn: {
     width: 40,
@@ -1264,13 +1332,7 @@ const styles = StyleSheet.create({
   },
   emptyWrap: {
     flex: 1,
-    alignItems: 'center',
     justifyContent: 'center',
     padding: 24,
-    gap: 12,
-  },
-  emptyTitle: {
-    fontSize: 22,
-    fontWeight: '800',
   },
 });

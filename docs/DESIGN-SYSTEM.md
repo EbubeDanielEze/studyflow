@@ -57,6 +57,30 @@ interactive labs, OmniCalc, adaptive practice, progress tracking,
 staggered entrance animation, mobile+desktop layouts). Treat it as the
 standard when rebuilding other screens.
 
+### Canonical patterns it establishes
+
+Every future screen should copy these patterns as-is:
+
+1. **Loading**: render `DSSkeleton` placeholders that mirror the final
+   layout; show an empty/error state only after loading settles
+   (`loading` state + cancelled-flag effect cleanup).
+2. **Honest empty state**: `DSEmptyState` with an action, never a bare
+   "not found" line.
+3. **Scroll-linked progress**: drive high-frequency visual updates
+   (progress bars) through a shared `Animated.Value` with `setValue`,
+   not React state; re-render only on meaningful boundary flips
+   (e.g. near-top boolean, active-section id).
+4. **Entrances**: wrap major blocks in `FadeInView` with
+   `delay = index * motion.stagger` (capped ~440ms).
+5. **Tools**: secondary actions (OmniCalc, Tutor) live in a tools row on
+   mobile and in the sidebar on tablet/desktop; sheets use `DSSheet`.
+6. **Learner-state reads**: adaptive surfaces read real repository data
+   and render honest empty states for new learners — never fabricated
+   history (see `AdaptivePracticeCard`).
+7. **Persistence**: per-feature storage via platform-split modules
+   (`lib/lessonProgress.ts` + `.web.ts` / `.native.ts`), mirroring the
+   repository convention.
+
 ## Migration roadmap
 
 Do this incrementally — one surface per change, always behind the

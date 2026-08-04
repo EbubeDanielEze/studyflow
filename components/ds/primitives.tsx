@@ -432,6 +432,45 @@ export function DSEmptyState({
 }
 
 /* ---------------------------------------------------------------------- */
+/*  DSSkeleton — pulsing placeholder for loading states                    */
+/* ---------------------------------------------------------------------- */
+
+export function DSSkeleton({
+  theme,
+  width = '100%',
+  height = 14,
+  borderRadius = radius.sm,
+  style,
+}: {
+  theme: DSTheme;
+  width?: number | `${number}%`;
+  height?: number;
+  borderRadius?: number;
+  style?: StyleProp<ViewStyle>;
+}) {
+  const opacity = useRef(new Animated.Value(0.5)).current;
+
+  useEffect(() => {
+    const loop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(opacity, { toValue: 0.95, duration: motion.slow * 2, useNativeDriver: false }),
+        Animated.timing(opacity, { toValue: 0.5, duration: motion.slow * 2, useNativeDriver: false }),
+      ]),
+    );
+    loop.start();
+    return () => loop.stop();
+  }, [opacity]);
+
+  return (
+    <Animated.View
+      style={[{ width, height, borderRadius, backgroundColor: theme.border, opacity }, style]}
+      accessibilityElementsHidden
+      importantForAccessibility="no"
+    />
+  );
+}
+
+/* ---------------------------------------------------------------------- */
 /*  DSSheet — animated bottom sheet                                        */
 /* ---------------------------------------------------------------------- */
 
