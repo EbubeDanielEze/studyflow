@@ -88,8 +88,11 @@ existing component APIs:
 
 1. **Shared atoms first** (no API changes): `ProgressBar`, `StatCard` — done
    (now consume tokens internally).
-2. Question flow: `QuestionCard`, `ExplanationPanel`, `Timer` -> theme +
-   primitives, then the practice/exam screens that host them.
+2. **Question flow atoms**: `QuestionCard`, `ExplanationPanel`, `Timer` — done
+   (option state colors consolidated into `ds/questionStates`,
+   structure on tokens, radio/timer accessibility; public props and
+   visuals unchanged). Remaining: the practice/exam screens that host
+   them, one screen per pass.
 3. Browsing surfaces: `SubjectCard`, practice chips/cards, learn tab lists.
 4. Shell surfaces: home, progress, more — replace bespoke cards with
    `DSCard`/`DSStatTile`, bespoke bars with `DSProgressBar`.

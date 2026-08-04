@@ -1,6 +1,7 @@
 import { View, Text, StyleSheet } from 'react-native';
 import { useEffect, useState } from 'react';
 import { Clock } from 'lucide-react-native';
+import { eyebrow as eyebrowType, radius, space } from '@/components/ds';
 
 interface TimerProps {
   totalSeconds: number;
@@ -21,6 +22,11 @@ function formatTime(secondsLeft: number): string {
   return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
 }
 
+/**
+ * Countdown pill used in timed exams. Props unchanged; structure consumes
+ * design-system tokens and the control exposes timer semantics to screen
+ * readers.
+ */
 export default function Timer({ totalSeconds, onTimeUp, paused = false, isDark = false }: TimerProps) {
   const [secondsLeft, setSecondsLeft] = useState(totalSeconds);
 
@@ -79,6 +85,9 @@ export default function Timer({ totalSeconds, onTimeUp, paused = false, isDark =
           borderColor: isUrgent ? colors.urgentBorder : colors.border,
         },
       ]}
+      accessibilityRole="timer"
+      accessibilityLabel={`Time left ${formatTime(secondsLeft)}${isUrgent ? ', final minute' : ''}`}
+      accessibilityLiveRegion="polite"
     >
       <Clock size={16} color={isUrgent ? colors.urgentIcon : colors.icon} strokeWidth={2} />
       <View>
@@ -94,9 +103,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    paddingHorizontal: 14,
-    paddingVertical: 7,
-    borderRadius: 20,
+    paddingHorizontal: space.md + space.xxs,
+    paddingVertical: space.sm - 1, // legacy 7px keeps the pill's compact height
+    borderRadius: radius.pill,
     borderWidth: 1.5,
   },
   time: {
@@ -105,9 +114,8 @@ const styles = StyleSheet.create({
     fontVariant: ['tabular-nums'],
   },
   caption: {
+    ...eyebrowType,
     fontSize: 10,
-    fontWeight: '700',
-    textTransform: 'uppercase',
     letterSpacing: 0.6,
   },
 });

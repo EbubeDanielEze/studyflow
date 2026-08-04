@@ -1,5 +1,6 @@
 import { View, Text, StyleSheet } from 'react-native';
 import { Calculator, CircleCheckBig, GraduationCap, Lightbulb, NotebookPen, TriangleAlert } from 'lucide-react-native';
+import { radius, space } from '@/components/ds';
 import { formatScientificText, normalizeMojibake } from '@/lib/mathText';
 
 interface ExplanationPanelProps {
@@ -146,7 +147,7 @@ export default function ExplanationPanel({
         { backgroundColor: palette.surface, borderLeftColor: palette.border, borderColor: palette.border },
       ]}
     >
-      <View style={styles.header}>
+      <View style={styles.header} accessibilityRole="header">
         <View style={[styles.iconWrap, { backgroundColor: palette.badgeBg }]}>
           {isCorrect ? (
             <Lightbulb size={18} color={palette.title} strokeWidth={2} />
@@ -236,22 +237,22 @@ export default function ExplanationPanel({
 
 const styles = StyleSheet.create({
   container: {
-    borderRadius: 16,
-    padding: 16,
-    marginTop: 12,
+    borderRadius: radius.md + space.xxs,
+    padding: space.lg,
+    marginTop: space.md,
     borderLeftWidth: 4,
     borderWidth: 1,
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-    marginBottom: 10,
+    gap: space.sm,
+    marginBottom: space.sm + space.xxs,
   },
   iconWrap: {
     width: 32,
     height: 32,
-    borderRadius: 10,
+    borderRadius: radius.sm,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -264,23 +265,23 @@ const styles = StyleSheet.create({
     lineHeight: 22,
   },
   teacherShell: {
-    gap: 14,
+    gap: space.md + space.xxs,
   },
   answerBanner: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: space.sm + space.xxs,
     backgroundColor: 'rgba(251,191,36,0.14)',
     borderWidth: 1,
     borderColor: 'rgba(251,191,36,0.3)',
-    borderRadius: 18,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
+    borderRadius: radius.lg,
+    paddingHorizontal: space.md + space.xxs,
+    paddingVertical: space.md,
   },
   answerIconWrap: {
     width: 34,
     height: 34,
-    borderRadius: 17,
+    borderRadius: radius.pill,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: '#84CC16',
@@ -294,15 +295,15 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   teacherBox: {
-    marginTop: 12,
-    paddingTop: 14,
+    marginTop: space.md,
+    paddingTop: space.md + space.xxs,
     borderTopWidth: StyleSheet.hairlineWidth,
-    gap: 12,
+    gap: space.md,
   },
   teacherHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: space.sm + space.xxs,
   },
   teacherTitle: {
     fontSize: 16,
@@ -314,16 +315,16 @@ const styles = StyleSheet.create({
   },
   stepCard: {
     flexDirection: 'row',
-    gap: 12,
+    gap: space.md,
     alignItems: 'flex-start',
-    padding: 14,
-    borderRadius: 18,
+    padding: space.md + space.xxs,
+    borderRadius: radius.lg,
     borderWidth: 1,
   },
   stepBadge: {
     width: 38,
     height: 38,
-    borderRadius: 19,
+    borderRadius: radius.pill,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
@@ -335,13 +336,13 @@ const styles = StyleSheet.create({
   },
   stepContent: {
     flex: 1,
-    gap: 8,
+    gap: space.sm,
   },
   stepTitleRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: 12,
+    gap: space.md,
   },
   stepTitle: {
     flex: 1,
@@ -355,10 +356,10 @@ const styles = StyleSheet.create({
   },
   noteCard: {
     flexDirection: 'row',
-    gap: 10,
+    gap: space.sm + space.xxs,
     alignItems: 'flex-start',
-    padding: 14,
-    borderRadius: 18,
+    padding: space.md + space.xxs,
+    borderRadius: radius.lg,
     borderWidth: 1,
   },
   noteTitle: {
@@ -372,10 +373,10 @@ const styles = StyleSheet.create({
   },
   tipCard: {
     flexDirection: 'row',
-    gap: 10,
+    gap: space.sm + space.xxs,
     alignItems: 'flex-start',
-    padding: 14,
-    borderRadius: 18,
+    padding: space.md + space.xxs,
+    borderRadius: radius.lg,
     borderWidth: 1,
   },
   tipTitle: {
@@ -390,15 +391,15 @@ const styles = StyleSheet.create({
   correctAnswerCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    padding: 16,
-    borderRadius: 18,
+    gap: space.md,
+    padding: space.lg,
+    borderRadius: radius.lg,
     borderWidth: 1,
   },
   correctAnswerIcon: {
     width: 46,
     height: 46,
-    borderRadius: 23,
+    borderRadius: radius.pill,
     alignItems: 'center',
     justifyContent: 'center',
   },

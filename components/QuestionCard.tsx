@@ -1,6 +1,7 @@
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import Svg, { Line, Path, Text as SvgText } from 'react-native-svg';
 import { CircleCheck, CircleX } from 'lucide-react-native';
+import { getQuestionOptionColors, resolveQuestionVisualState, radius, space, eyebrow as eyebrowType } from '@/components/ds';
 import { formatScientificText } from '@/lib/mathText';
 import { Question } from '@/types/database';
 
@@ -39,6 +40,13 @@ function TrigonometryQuestionDiagram({ isDark }: { isDark: boolean }) {
   );
 }
 
+/**
+ * Question card used by every answering surface (practice, exams, review).
+ *
+ * Internals are design-system driven: option state colors come from
+ * `ds/questionStates` (shared with all answering surfaces) and structure
+ * from DS tokens. Public props are unchanged from the legacy component.
+ */
 export default function QuestionCard({
   question,
   questionNumber,
@@ -63,18 +71,6 @@ export default function QuestionCard({
         topicText: '#C4B5FD',
         progress: '#94A3B8',
         question: '#F8FAFC',
-        option: '#07111F',
-        optionBorder: '#22304A',
-        optionSelected: '#12284B',
-        optionSelectedBorder: '#60A5FA',
-        optionCorrect: '#052E26',
-        optionCorrectBorder: '#10B981',
-        optionWrong: '#3A1015',
-        optionWrongBorder: '#EF4444',
-        labelBg: '#0F1A2C',
-        labelText: '#2563EB',
-        optionText: '#E2E8F0',
-        radioBorder: '#64748B',
         divider: '#22304A',
       }
     : {
@@ -88,33 +84,8 @@ export default function QuestionCard({
         topicText: '#7C3AED',
         progress: '#94A3B8',
         question: '#0F172A',
-        option: '#F8FAFC',
-        optionBorder: '#E2E8F0',
-        optionSelected: '#EFF6FF',
-        optionSelectedBorder: '#2563EB',
-        optionCorrect: '#ECFDF5',
-        optionCorrectBorder: '#059669',
-        optionWrong: '#FEF2F2',
-        optionWrongBorder: '#DC2626',
-        labelBg: '#EFF6FF',
-        labelText: '#2563EB',
-        optionText: '#334155',
-        radioBorder: '#94A3B8',
         divider: '#E2E8F0',
       };
-
-  const getOptionStyle = (label: string) => {
-    if (!showResult) {
-      return selectedAnswer === label
-        ? [styles.optionBase, { backgroundColor: colors.optionSelected, borderColor: colors.optionSelectedBorder }]
-        : [styles.optionBase, { backgroundColor: colors.option, borderColor: colors.optionBorder }];
-    }
-    if (label === question.correct_answer) return [styles.optionBase, { backgroundColor: colors.optionCorrect, borderColor: colors.optionCorrectBorder }];
-    if (label === selectedAnswer && selectedAnswer !== question.correct_answer) {
-      return [styles.optionBase, { backgroundColor: colors.optionWrong, borderColor: colors.optionWrongBorder }];
-    }
-    return [styles.optionBase, { backgroundColor: colors.option, borderColor: colors.optionBorder }];
-  };
 
   const formatText = (value: string) => (useScientificNotation ? formatScientificText(value) : value);
   const questionSource = `${question.topic ?? ''} ${question.question_text}`.toLowerCase();
@@ -122,15 +93,6 @@ export default function QuestionCard({
     questionSource.includes('trigon') ||
     ((questionSource.includes('sin') || questionSource.includes('cos') || questionSource.includes('tan')) &&
       questionSource.includes('triangle'));
-
-  const getOptionTextStyle = (label: string) => {
-    if (!showResult) {
-      return selectedAnswer === label ? styles.optionTextSelected : styles.optionText;
-    }
-    if (label === question.correct_answer) return styles.optionTextCorrect;
-    if (label === selectedAnswer && selectedAnswer !== question.correct_answer) return styles.optionTextWrong;
-    return styles.optionText;
-  };
 
   return (
     <View
@@ -156,7 +118,9 @@ export default function QuestionCard({
             )}
           </View>
 
-          <Text style={[styles.progress, { color: colors.progress }]}>Question {questionNumber} of {totalQuestions}</Text>
+          <Text style={[styles.progress, { color: colors.progress }]} accessibilityRole="text">
+            Question {questionNumber} of {totalQuestions}
+          </Text>
         </>
       ) : null}
       <Text style={[styles.questionText, { color: colors.question }]}>{formatText(question.question_text)}</Text>
@@ -164,59 +128,50 @@ export default function QuestionCard({
       <View style={[styles.questionDivider, { backgroundColor: colors.divider }]} />
       {!isTopicPractice ? <Text style={[styles.promptLabel, { color: colors.progress }]}>Choose the correct answer</Text> : null}
 
-      <View style={styles.options}>
-        {question.options.map((option) => (
-          <TouchableOpacity
-            key={option.label}
-            style={getOptionStyle(option.label)}
-            onPress={() => !showResult && onSelectAnswer(option.label)}
-            activeOpacity={showResult ? 1 : 0.7}
-            disabled={showResult}
-          >
-            <View
-              style={[
-                styles.labelCircle,
-                { backgroundColor: colors.labelBg },
-                selectedAnswer === option.label && !showResult && styles.labelCircleSelected,
-                showResult && option.label === question.correct_answer && styles.labelCircleCorrect,
-                showResult && option.label === selectedAnswer && selectedAnswer !== question.correct_answer && styles.labelCircleWrong,
-              ]}
+      <View style={styles.options} accessibilityRole="radiogroup" accessibilityLabel="Answer options">
+        {question.options.map((option) => {
+          const visualState = resolveQuestionVisualState({
+            label: option.label,
+            selectedAnswer,
+            correctAnswer: question.correct_answer,
+            showResult,
+          });
+          const stateColors = getQuestionOptionColors(isDark, visualState);
+          const isCorrectMark = showResult && option.label === question.correct_answer;
+          const isWrongMark = showResult && option.label === selectedAnswer && selectedAnswer !== question.correct_answer;
+
+          return (
+            <TouchableOpacity
+              key={option.label}
+              style={[styles.optionBase, { backgroundColor: stateColors.bg, borderColor: stateColors.border }]}
+              onPress={() => !showResult && onSelectAnswer(option.label)}
+              activeOpacity={showResult ? 1 : 0.7}
+              disabled={showResult}
+              accessibilityRole="radio"
+              accessibilityState={{ selected: visualState === 'selected', disabled: showResult }}
+              accessibilityLabel={`Option ${option.label}: ${formatText(option.text)}`}
             >
-              <Text style={[styles.labelLetter,
-                { color: colors.labelText },
-                selectedAnswer === option.label && !showResult && styles.labelLetterSelected,
-                showResult && option.label === question.correct_answer && styles.labelLetterCorrect,
-                showResult && option.label === selectedAnswer && selectedAnswer !== question.correct_answer && styles.labelLetterWrong,
-              ]}>
-                {option.label}
+              <View style={[styles.labelCircle, { backgroundColor: stateColors.labelBg }]}>
+                <Text style={[styles.labelLetter, { color: stateColors.labelText }]}>{option.label}</Text>
+              </View>
+              <Text
+                style={[
+                  styles.optionText,
+                  {
+                    color: stateColors.text,
+                    fontWeight: visualState === 'neutral' ? '400' : '600',
+                  },
+                ]}
+              >
+                {formatText(option.text)}
               </Text>
-            </View>
-            <Text
-              style={[
-                getOptionTextStyle(option.label),
-                { flex: 1, minWidth: 0, color: showResult || selectedAnswer === option.label ? undefined : colors.optionText },
-              ]}
-            >
-              {formatText(option.text)}
-            </Text>
-            <View
-              style={[
-                styles.radioCircle,
-                { borderColor: colors.radioBorder },
-                selectedAnswer === option.label && !showResult && styles.radioCircleSelected,
-                showResult && option.label === question.correct_answer && styles.radioCircleCorrect,
-                showResult && option.label === selectedAnswer && selectedAnswer !== question.correct_answer && styles.radioCircleWrong,
-              ]}
-            >
-              {showResult && option.label === question.correct_answer && (
-                <CircleCheck size={18} color="#059669" strokeWidth={2.2} />
-              )}
-              {showResult && option.label === selectedAnswer && selectedAnswer !== question.correct_answer && (
-                <CircleX size={18} color="#DC2626" strokeWidth={2.2} />
-              )}
-            </View>
-          </TouchableOpacity>
-        ))}
+              <View style={[styles.radioCircle, { borderColor: stateColors.radioBorder, backgroundColor: stateColors.radioBg }]}>
+                {isCorrectMark ? <CircleCheck size={18} color="#059669" strokeWidth={2.2} /> : null}
+                {isWrongMark ? <CircleX size={18} color="#DC2626" strokeWidth={2.2} /> : null}
+              </View>
+            </TouchableOpacity>
+          );
+        })}
       </View>
     </View>
   );
@@ -225,8 +180,8 @@ export default function QuestionCard({
 const styles = StyleSheet.create({
   container: {
     backgroundColor: '#fff',
-    borderRadius: 24,
-    padding: 20,
+    borderRadius: radius.xxl - 2, // legacy 24px
+    padding: space.xl,
     borderWidth: 1,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
@@ -235,10 +190,10 @@ const styles = StyleSheet.create({
     elevation: 4,
   },
   topicPracticeContainer: {
-    borderRadius: 26,
-    paddingTop: 18,
-    paddingHorizontal: 16,
-    paddingBottom: 14,
+    borderRadius: radius.xxl,
+    paddingTop: space.lg + space.xxs,
+    paddingHorizontal: space.lg,
+    paddingBottom: space.md + space.xxs,
     shadowOpacity: 0,
     shadowRadius: 0,
     elevation: 0,
@@ -246,149 +201,93 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-    marginBottom: 12,
+    gap: space.sm,
+    marginBottom: space.md,
     flexWrap: 'wrap',
   },
   badge: {
-    backgroundColor: '#EFF6FF',
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 20,
+    paddingHorizontal: space.sm + space.xxs,
+    paddingVertical: space.xs,
+    borderRadius: radius.pill,
   },
   badgeText: {
-    color: '#1D4ED8',
+    ...eyebrowType,
     fontSize: 11,
-    fontWeight: '700',
     letterSpacing: 0.5,
   },
   year: {
-    color: '#94A3B8',
     fontSize: 12,
     fontWeight: '500',
   },
   topicBadge: {
-    backgroundColor: '#F1F5F9',
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 20,
+    paddingHorizontal: space.sm + space.xxs,
+    paddingVertical: space.xs,
+    borderRadius: radius.pill,
   },
   topicText: {
-    color: '#475569',
     fontSize: 11,
     fontWeight: '600',
   },
   progress: {
-    color: '#94A3B8',
     fontSize: 14,
     fontWeight: '500',
-    marginBottom: 12,
+    marginBottom: space.md,
   },
   questionText: {
     fontSize: 19,
-    color: '#0F172A',
     fontWeight: '600',
     lineHeight: 32,
-    marginBottom: 18,
+    marginBottom: space.lg + space.xxs,
   },
   diagramWrap: {
     width: '100%',
-    marginBottom: 16,
+    marginBottom: space.lg,
   },
   questionDivider: {
     height: 1,
-    marginBottom: 18,
+    marginBottom: space.lg + space.xxs,
   },
   promptLabel: {
     fontSize: 14,
     fontWeight: '500',
-    marginBottom: 14,
+    marginBottom: space.md + space.xxs,
   },
   options: {
-    gap: 12,
+    gap: space.md,
   },
   optionBase: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    paddingHorizontal: 14,
-    paddingVertical: 16,
-    borderRadius: 18,
+    paddingHorizontal: space.md + space.xxs,
+    paddingVertical: space.lg,
+    borderRadius: radius.lg,
     borderWidth: 1.5,
-    gap: 12,
+    gap: space.md,
   },
   labelCircle: {
     width: 42,
     height: 42,
-    borderRadius: 14,
-    backgroundColor: '#EFF6FF',
+    borderRadius: radius.md,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  labelCircleSelected: {
-    backgroundColor: '#2563EB',
-  },
-  labelCircleCorrect: {
-    backgroundColor: '#059669',
-  },
-  labelCircleWrong: {
-    backgroundColor: '#DC2626',
   },
   labelLetter: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#64748B',
-  },
-  labelLetterSelected: {
-    color: '#fff',
-  },
-  labelLetterCorrect: {
-    color: '#fff',
-  },
-  labelLetterWrong: {
-    color: '#fff',
   },
   optionText: {
+    flex: 1,
+    minWidth: 0,
     fontSize: 17,
-    color: '#334155',
-    lineHeight: 24,
-  },
-  optionTextSelected: {
-    fontSize: 17,
-    color: '#1D4ED8',
-    fontWeight: '600',
-    lineHeight: 24,
-  },
-  optionTextCorrect: {
-    fontSize: 17,
-    color: '#059669',
-    fontWeight: '600',
-    lineHeight: 24,
-  },
-  optionTextWrong: {
-    fontSize: 17,
-    color: '#DC2626',
-    fontWeight: '600',
     lineHeight: 24,
   },
   radioCircle: {
     width: 34,
     height: 34,
-    borderRadius: 17,
+    borderRadius: radius.pill,
     borderWidth: 2,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 2,
-  },
-  radioCircleSelected: {
-    borderColor: '#2563EB',
-    backgroundColor: 'rgba(37,99,235,0.08)',
-  },
-  radioCircleCorrect: {
-    borderColor: '#10B981',
-    backgroundColor: 'rgba(16,185,129,0.08)',
-  },
-  radioCircleWrong: {
-    borderColor: '#EF4444',
-    backgroundColor: 'rgba(239,68,68,0.08)',
   },
 });
