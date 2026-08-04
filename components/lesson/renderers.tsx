@@ -5,6 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { BookOpenCheck, ChevronDown, ChevronUp, Lightbulb, Sparkles } from 'lucide-react-native';
 import { getLessonBlockEyebrow } from '@/lib/lessonBlocks';
 import { formatScientificText } from '@/lib/mathText';
+import { PHYSICS_SIM_META, PhysicsLabCard, resolvePhysicsSimulation, type PhysicsSimKey } from './simulations';
 import type {
   DefinitionLessonBlock,
   DiagramLessonBlock,
@@ -547,7 +548,29 @@ const LESSON_BLOCK_REGISTRY: BlockRendererRegistry = {
   },
   simulation: {
     eyebrow: getLessonBlockEyebrow('simulation'),
-    render: (block, theme) => <GraphRenderer block={block as VisualLessonBlock} theme={theme} />,
+    render: (block, theme) => {
+      const resolvedBlock = block as VisualLessonBlock;
+      const kindSim: Partial<Record<VisualLessonKind, PhysicsSimKey>> = {
+        projectile: 'projectile',
+        wave: 'wave',
+        motion: 'motion-graph',
+      };
+      const simKey =
+        kindSim[resolvedBlock.visual_kind] ??
+        resolvePhysicsSimulation(resolvedBlock.title, resolvedBlock.body ?? '');
+
+      if (simKey) {
+        return (
+          <View style={{ gap: 10 }}>
+            {resolvedBlock.body ? (
+              <Text style={[styles.body, { color: theme.text }]}>{formatScientificText(resolvedBlock.body)}</Text>
+            ) : null}
+            <PhysicsLabCard simKey={simKey} theme={theme} />
+          </View>
+        );
+      }
+      return <GraphRenderer block={resolvedBlock} theme={theme} />;
+    },
   },
   process: {
     eyebrow: getLessonBlockEyebrow('process'),
@@ -581,6 +604,15 @@ export function LessonSectionRenderer({ block, index, theme }: SectionProps) {
   return (
     <BlockShell title={block.title} eyebrow={descriptor.eyebrow} index={index} theme={theme} accent={accent}>
       {descriptor.render(block, theme)}
+    </BlockShell>
+  );
+}
+
+export function LessonLabSection({ simKey, index, theme }: { simKey: PhysicsSimKey; index: number; theme: LessonTheme }) {
+  const meta = PHYSICS_SIM_META[simKey];
+  return (
+    <BlockShell title={meta.title} eyebrow="Interactive lab" index={index} theme={theme} accent={theme.accent}>
+      <PhysicsLabCard simKey={simKey} theme={theme} />
     </BlockShell>
   );
 }
